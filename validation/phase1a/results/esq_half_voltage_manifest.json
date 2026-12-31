@@ -1,0 +1,65 @@
+{
+  "element": "esq",
+  "level": "half_voltage",
+  "geometry": {
+    "type": "Mems_ESQ_SolidCyl",
+    "center_m": 0.0,
+    "V_left_V": 50.0,
+    "V_right_V": -50.0,
+    "rp_argument_m": 0.00055,
+    "R_m": 0.00037400000000000004,
+    "lq_m": 0.0007,
+    "copper_zlen_m": 3.5e-05,
+    "cell_xysize_m": 0.003,
+    "chop": true
+  },
+  "source_file": "reduced_models/multipole_analysis/esq_geo.py",
+  "source_sha256": "c9e67d47412de9db8c66f3e0ed253eea95a6356dc54b6b9ea87063dfbb520c8e",
+  "baseline": "403266998f1ae511f1aea7e241015fe66d40e8fd",
+  "generator_sha256": "f3bef969785e5a65f0fa5ee32bdf3e98321a49e0cc0e022d31a3ce79df52af26",
+  "reference_voltage_V": 50.0,
+  "mesh": {
+    "nx": 150,
+    "ny": 150,
+    "nz": 400,
+    "dx_m": 2e-05,
+    "dy_m": 2e-05,
+    "dz_m": 7.5e-06,
+    "x_extent_m": [
+      -0.0015,
+      0.0015000000000000002
+    ],
+    "y_extent_m": [
+      -0.0015,
+      0.0015000000000000002
+    ],
+    "z_extent_m": [
+      -0.0015,
+      0.0015
+    ],
+    "l4symtry": false,
+    "axis_indices": [
+      75,
+      75
+    ]
+  },
+  "solver": {
+    "type": "MRBlock3D",
+    "mgtol": 1e-06,
+    "boundary_z": "Dirichlet zero",
+    "boundary_xy": "periodic",
+    "particle_steps": 0
+  },
+  "environment": {
+    "python": "3.11.8 (main, Jun 25 2025, 17:38:09) [Clang 17.0.0 (clang-1700.0.13.5)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "warp": "5.0",
+    "Forthon": "0.10.9",
+    "numpy": "2.3.2",
+    "warp_binary_sha256": "ba985aa9cb4e5fa2881a0559dbfaaa213662e3d3106ea3c46703e037a30a285e"
+  },
+  "solve_seconds": 14.58847641700413,
+  "wall_seconds": 15.05913904204499,
+  "peak_rss_bytes": 1000734720,
+  "raw_sha256": "9ec0ebe50e597248134c50a14d13d532652c733b509c61e89095ed5d6cec0b48"
+}

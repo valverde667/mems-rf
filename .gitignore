@@ -13,3 +13,6 @@ tmp.*
 *.npy
 *.png
 *.json
+
+# Generated Phase I-A field maps and local solver logs
+/outputs/

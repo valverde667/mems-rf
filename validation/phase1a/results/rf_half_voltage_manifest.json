@@ -1,0 +1,78 @@
+{
+  "element": "rf",
+  "level": "half_voltage",
+  "geometry": {
+    "type": "create_wafer pair",
+    "center_m": 0.0,
+    "left_V": 0.0,
+    "right_V": 2500.0,
+    "wafer_centers_m": [
+      -0.00135,
+      0.00135
+    ],
+    "gap_width_m": 0.002,
+    "wafer_length_m": 0.0007,
+    "cell_width_m": 0.003,
+    "rin_m": 0.00055,
+    "rout_m": 0.00075,
+    "legacy_Vscale": 1.0901,
+    "refinement": [
+      1,
+      1,
+      3
+    ],
+    "child_z_extent_m": [
+      -0.0012,
+      0.0012
+    ]
+  },
+  "source_file": "reduced_models/mems_full_sim.py",
+  "source_sha256": "a20c98558b7af0613b72d814791ab614734a43ec7c0b55b4160eb35fa6efea8c",
+  "baseline": "403266998f1ae511f1aea7e241015fe66d40e8fd",
+  "generator_sha256": "f3bef969785e5a65f0fa5ee32bdf3e98321a49e0cc0e022d31a3ce79df52af26",
+  "reference_voltage_V": 2500.0,
+  "mesh": {
+    "nx": 100,
+    "ny": 100,
+    "nz": 240,
+    "dx_m": 1.7e-05,
+    "dy_m": 1.7e-05,
+    "dz_m": 5e-05,
+    "x_extent_m": [
+      0.0,
+      0.0017
+    ],
+    "y_extent_m": [
+      0.0,
+      0.0017
+    ],
+    "z_extent_m": [
+      -0.006,
+      0.006
+    ],
+    "l4symtry": true,
+    "axis_indices": [
+      0,
+      0
+    ]
+  },
+  "solver": {
+    "type": "MRBlock3D",
+    "mgtol": 1e-06,
+    "boundary_z": "Dirichlet zero",
+    "boundary_xy": "periodic",
+    "particle_steps": 0
+  },
+  "environment": {
+    "python": "3.11.8 (main, Jun 25 2025, 17:38:09) [Clang 17.0.0 (clang-1700.0.13.5)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "warp": "5.0",
+    "Forthon": "0.10.9",
+    "numpy": "2.3.2",
+    "warp_binary_sha256": "ba985aa9cb4e5fa2881a0559dbfaaa213662e3d3106ea3c46703e037a30a285e"
+  },
+  "solve_seconds": 1.4226658750558272,
+  "wall_seconds": 1.4450225420296192,
+  "peak_rss_bytes": 289341440,
+  "raw_sha256": "57eb0988051064abbc65a7338541807f21752818e157055474b5d6a2834360f5"
+}
