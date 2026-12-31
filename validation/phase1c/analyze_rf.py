@@ -15,7 +15,7 @@ def first_crop(z,e,centers):
     i=np.flatnonzero(z<=np.mean(centers))[-1]
     sel=np.flatnonzero(abs(e[:i])>=.001*max(abs(e[:i])))
     return [float(z[sel[0]]),float(z[sel[-1]])]
-def main(source,out):
+def main(source,out,fine_native=None):
     out.mkdir(parents=True,exist_ok=True)
     manifests={k:json.loads((source/f"{k}_manifest.json").read_text()) for k in ["rf_two","rf_two_fine","rf_two_native"]}
     d={k:np.load(source/f"{k}_raw_profiles.npz") for k in manifests}
@@ -23,6 +23,14 @@ def main(source,out):
     assert all(hashes[k]==manifests[k]["raw_sha256"] for k in d)
     centers=np.array(manifests["rf_two"]["geometry"]["centers_m"]);mid=centers.mean()
     b=d["rf_two_native"];f=d["rf_two_fine"]
+    fn=None;fm=None
+    if fine_native is not None:
+        fm=json.loads((fine_native/"manifest.json").read_text())
+        fn=np.load(fine_native/"raw_profiles.npz")
+        hashes["fine_native"]=hashlib.sha256((fine_native/"raw_profiles.npz").read_bytes()).hexdigest()
+        assert hashes["fine_native"]==fm["raw_sha256"]
+        assert all(np.array_equal(fn[k],f[k]) for k in f.files)
+
     assert np.array_equal(b["ez_axis_V_m"],d["rf_two"]["ez_axis_V_m"])
     roots={}
     for k,arr in [("base",b),("fine",f)]:
@@ -77,6 +85,19 @@ def main(source,out):
           root_vs_native_gradient_relative_l2=rel(rb["g"][rawmask],np.interp(rb["z"][rawmask],zn,gn)),
           native_gradient_peak=float(max(abs(gn))),query_gradient_peak=float(max(abs(gq))),fine_query_gradient_peak=float(max(abs(gf))),
           actual_native_end_gradient=float(gn[-1]),actual_native_start_gradient=float(gn[0]))
+        if fn is not None:
+            zw,ew,pw=[fn[f"child{i}_native_{j}"] for j in ["z_m","ez_V_m","phi_V"]]
+            gw=deriv(zw,ew)
+            keep=(zn>=zw[0])&(zn<=zw[-1])
+            keep_inner=keep&(zn>zn[0]+4*(zn[1]-zn[0]))&(zn<zn[-1]-4*(zn[1]-zn[0]))&(zn>zw[0]+4*(zw[1]-zw[0]))&(zn<zw[-1]-4*(zw[1]-zw[0]))
+            gg=np.interp(zn,zw,gw)
+            fine_root_edges=np.interp(zw[[0,-1]],rf["z"],rf["g"])
+            base_root_edges=np.interp(zn[[0,-1]],rb["z"],rb["g"])
+            metrics.update(fine_native_extent_m=zw[[0,-1]].tolist(),fine_native_nodes=len(zw),fine_native_gradient_peak=float(max(abs(gw))),
+                           native_coarse_fine_gradient_relative_l2=rel(gn[keep],gg[keep]),native_coarse_fine_interior_gradient_relative_l2=rel(gn[keep_inner],gg[keep_inner]),
+                           fine_native_gradient_edges=gw[[0,-1]].tolist(),fine_root_gradient_at_native_edges=fine_root_edges.tolist(),
+                           base_native_gradient_edges=gn[[0,-1]].tolist(),base_root_gradient_at_native_edges=base_root_edges.tolist(),
+                           fine_native_vs_negative_phi_derivative_rel_l2=rel(ew[1:-1],-deriv(zw,pw)[1:-1]))
         res["children"].append(metrics)
         for j,(qty,scale) in enumerate([("field",1e6),("gradient",1e9)]):
             ax=axes[j,i]; ax.plot(rb["z"]*1e3,(rb["e"] if j==0 else rb["g"])/scale,".-",ms=2,label="root base")
@@ -84,6 +105,9 @@ def main(source,out):
             ax.plot(zn*1e3,(en if j==0 else gn)/scale,label="native child",lw=1.2)
             ax.plot(zq*1e3,(eq if j==0 else gq)/scale,"--",label="base query")
             ax.plot(zf*1e3,(ef if j==0 else gf)/scale,":",label="fine query")
+            if fn is not None:
+                ax.plot(zw*1e3,(ew if j==0 else gw)/scale,label="fine native",lw=1.0,color="darkorange")
+                for q in zw[[0,-1]]:ax.axvline(q*1e3,color="darkorange",ls=":",lw=.8)
             for q in c["z_extent_m"]:ax.axvline(q*1e3,color="purple",ls=":")
             for q in c["requested_z_extent_m"]:ax.axvline(q*1e3,color="grey",ls="--")
             ax.set_xlim((zn[0]-.35e-3)*1e3,(zn[-1]+.35e-3)*1e3);ax.set_xlabel("z (mm)")
@@ -92,4 +116,4 @@ def main(source,out):
     (out/"rf_derivative.json").write_text(json.dumps(res,indent=2)+"\n")
     print(json.dumps(res,indent=2))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("out",type=Path);a=p.parse_args();main(a.source,a.out)
+    p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("out",type=Path);p.add_argument("--fine-native",type=Path);a=p.parse_args();main(a.source,a.out,a.fine_native)
