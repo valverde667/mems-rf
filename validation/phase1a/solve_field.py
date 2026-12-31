@@ -13,9 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument("element", choices=["esq", "rf"])
-parser.add_argument("level", choices=["base", "fine", "fine_alt", "half_voltage"])
+parser.add_argument("level", choices=["base", "fine", "fine_alt", "half_voltage", "differential"])
 parser.add_argument("output", type=Path)
 args = parser.parse_args()
+if args.level == "differential" and args.element != "rf":
+    parser.error("differential comparator is RF-only")
 # Warp parses process CLI arguments when imported.
 sys.argv = [sys.argv[0]]
 
@@ -85,9 +87,10 @@ else:
     # Preserve original local longitudinal refinement and wafer geometry.
     child = solver.addchild(mins=[wp.w3d.xmmin,wp.w3d.ymmin,-1.2*mm],
                            maxs=[0.01*mm,0.01*mm,1.2*mm],refinement=[1,1,3])
-    wp.installconductor(create_wafer(-1.35*mm, voltage=0.0))
-    wp.installconductor(create_wafer(1.35*mm, voltage=V))
-    geo = {"type":"create_wafer pair", "center_m":0., "left_V":0., "right_V":V,
+    left_V, right_V = (-V/2,V/2) if args.level == "differential" else (0.,V)
+    wp.installconductor(create_wafer(-1.35*mm, voltage=left_V))
+    wp.installconductor(create_wafer(1.35*mm, voltage=right_V))
+    geo = {"type":"create_wafer pair", "center_m":0., "left_V":left_V, "right_V":right_V,
            "wafer_centers_m":[-1.35*mm,1.35*mm],"gap_width_m":2*mm,
            "wafer_length_m":0.7*mm,"cell_width_m":3*mm,"rin_m":0.55*mm,"rout_m":0.75*mm,
            "legacy_Vscale":1.0901,"refinement":[1,1,3],"child_z_extent_m":[-1.2*mm,1.2*mm]}
