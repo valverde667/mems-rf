@@ -1,0 +1,187 @@
+# Warp
+# Origin date: Wed, 30 Jul 2025 00:43:30 +0000
+# Local date: Thu, 7 Aug 2025 17:10:35 -0700
+# Commit hash: 2b87a1f0
+# <HOME>/work/mems/.mems/lib/python3.11/site-packages/warp-5.0-py3.11-macosx-15.5-arm64.egg/warp/warp.py
+# <HOME>/work/mems/.mems/lib/python3.11/site-packages/warp-5.0-py3.11-macosx-15.5-arm64.egg/warp/warpC.cpython-311-darwin.so
+# Mon Jan 12 18:46:58 1970
+# import warp time 0.23837979102972895 seconds
+# For more help, type warphelp()
+ ***  particle simulation package W3D generating
+ ---  Resetting lattice array sizes
+ ---  Allocating space for particles
+ ---  Loading particles
+ ---  Setting charge density
+ ---  done
+ ---  Allocating Win_Moments
+ ---  Allocating Z_Moments
+ ---  Allocating Lab_Moments
+ Atomic number of ion =  0.0000E+00
+ Charge state of ion  =  0.0000E+00
+ Initial X, Y emittances =  0.0000E+00,   0.0000E+00 m-rad
+ Initial X,Y envelope radii  =  0.0000E+00,   0.0000E+00 m
+ Initial X,Y envelope angles =  0.0000E+00,   0.0000E+00 rad
+ Input beam current =  0.0000E+00 amps
+ Current density =  0.0000E+00 amps/m**2
+ Charge density =  0.0000E+00 Coul/m**3
+ Number density =  0.0000E+00
+ Plasma frequency     =  0.0000E+00 1/s
+    times dt          =  0.0000E+00
+    times quad period =  0.0000E+00
+ Plasma period        =  6.2832E+36 s
+ X-, Y-Thermal Velocities     =  0.0000E+00,   0.0000E+00 m/s
+    times dt                  =  0.0000E+00,   0.0000E+00 m
+    times dt/dx, dt/dy (X, Y) =  0.0000E+00,   0.0000E+00
+ X-, Y-Debye Wavelengths  =  0.0000E+00,   0.0000E+00 m
+    over dx, dy (X and Y) =  0.0000E+00,   0.0000E+00
+ Longitudinal thermal velocity (rms) =  0.0000E+00 m/s
+    times dt                   =  0.0000E+00 m
+    times dt/dz                =  0.0000E+00
+ Longitudinal Debye wavelength =  0.0000E+00 m
+    over dz                    =  0.0000E+00
+ Beam velocity =  0.0000E+00 m/s
+    over c     =  0.0000E+00
+ Kinetic energy =  0.0000E+00 eV
+ Weight of simulation particles =  0.0000E+00
+ Number of simulation particles =            0
+ Number of real particles =  0.0000E+00
+ Total mass =  0.0000E+00 kg
+ Total charge =  0.0000E+00 Coul
+ Generalized perveance =  0.0000E+00
+ Characteristic current =  0.0000E+00 amps
+ Budker parameter =  0.0000E+00
+ Timestep size dt =  0.0000E+00 s
+ Tune length =  0.0000E+00
+ Undep. X-, Y-Betatron frequencies  =  6.2832E+36,   6.2832E+36 1/s
+ Undep. X-, Y-Betatron periods      =  0.0000E+00,   0.0000E+00 s
+ Undep. X-, Y-Betatron wavelengths  =  0.0000E+00,   0.0000E+00 m
+ Dep.   X-, Y-Betatron frequencies  =  6.2832E+36,   6.2832E+36 1/s
+ Dep.   X-, Y-Betatron periods      =  0.0000E+00,   0.0000E+00 s
+ X-, Y-Tune Depressions (sigma/sigma0) =  0.0000E+00,   0.0000E+00
+ Space charge wave velocity =  0.0000E+00 m/s
+ Effective wall radius =  2.1213E-03 m
+ Geometric factor =  7.0582E+01
+ X-, Y-Emittance over Space charge forces =  0.0000E+00,   0.0000E+00
+ Number of grid points in x =      300
+ Number of grid points in y =      300
+ Number of grid points in z =      412
+ Grid spacing in x =  1.0000E-05 m
+ Grid spacing in y =  1.0000E-05 m
+ Grid spacing in z =  6.5002E-05 m
+ Bend radius =  0.0000E+00 m
+ Bending field =  0.0000E+00 T
+ Bend length =  0.0000E+00 m
+ Straight section length =  0.0000E+00 m
+ Z at start of first bend =  0.0000E+00 m
+Multigrid: Maximum number of iterations reached
+Multigrid: Error converged to   1.108E-07 in   100 v-cycles
+it =      0 time = 0.0000E+00 pz = 0.0000E+00 ese = 0.0000E+00 ek = 0.0000E+00 et = 0.0000E+00
+{
+  "case": "esq_four",
+  "phase1a_baseline": "80bc0ed5f8f08fae502d7245f3fc78bde375d8fd",
+  "historical_baseline": "403266998f1ae511f1aea7e241015fe66d40e8fd",
+  "source_file": "reduced_models/multipole_analysis/esq_geo.py",
+  "source_sha256": "c9e67d47412de9db8c66f3e0ed253eea95a6356dc54b6b9ea87063dfbb520c8e",
+  "driver_file": "reduced_models/multipole_analysis/esq_field_analysis.py",
+  "driver_sha256": "e554d670398d03d6f30692641a79f1f75ce8ef1c46ea1858932a3483c127e22e",
+  "generator_sha256": "d7d5c6c487e2e86fec5157c10e0e2213a5ed7c3bcc02300c254f0c20074bd5c1",
+  "geometry": {
+    "nominal_aperture_m": 0.00055,
+    "rod_radius_m": 0.0007172000000000001,
+    "rod_center_radial_m": 0.00127,
+    "clear_aperture_radius_m": 0.0005528,
+    "adjacent_full_cylinder_surface_separation_m": 0.0003616512242138308,
+    "rod_length_m": 0.0008352000000000001,
+    "nominal_lq_m": 0.0006952000000000001,
+    "copper_thickness_m": 3.5e-05,
+    "cell_outer_m": 0.003,
+    "cell_inner_m": 0.0029000000000000002,
+    "prong_dims_m": [
+      0.0002,
+      0.0002
+    ],
+    "chop_box_inner_m": 0.0026000000000000003,
+    "positive_negative_overlap_sampled": [
+      0,
+      0,
+      0
+    ],
+    "ray_spacing_m": 1e-07,
+    "xy_query_spacing_m": 5e-06,
+    "centers_m": [
+      0.0033476,
+      0.010042800000000001,
+      0.016738,
+      0.0234332
+    ],
+    "biases_V": [
+      [
+        400.0,
+        -400.0
+      ],
+      [
+        -400.0,
+        400.0
+      ],
+      [
+        400.0,
+        -400.0
+      ],
+      [
+        -400.0,
+        400.0
+      ]
+    ],
+    "rp_argument_m": 0.00055,
+    "rod_fraction_arg": 1.0,
+    "rod_fraction_used_by_constructor": false,
+    "cut_half_width_m": 0.0013000000000000002,
+    "aperture_ideal_estimate_m2_inverse": 6611570.247933884
+  },
+  "reference_voltage_V": 400.0,
+  "mesh": {
+    "nx": 300,
+    "ny": 300,
+    "nz": 412,
+    "dx_m": 1e-05,
+    "dy_m": 1e-05,
+    "dz_m": 6.500194174757281e-05,
+    "x_extent_m": [
+      -0.0015,
+      0.0015000000000000002
+    ],
+    "y_extent_m": [
+      -0.0015,
+      0.0015000000000000002
+    ],
+    "z_extent_m": [
+      0.0,
+      0.026780799999999997
+    ],
+    "axis_indices": [
+      150,
+      150
+    ],
+    "l4symtry": false
+  },
+  "solver": {
+    "type": "MRBlock3D",
+    "mgtol": 1e-08,
+    "boundary_z": "Dirichlet zero",
+    "boundary_xy": "periodic",
+    "particle_steps": 0
+  },
+  "environment": {
+    "python": "3.11.8 (main, Jun 25 2025, 17:38:09) [Clang 17.0.0 (clang-1700.0.13.5)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "warp": "5.0",
+    "Forthon": "0.10.9",
+    "numpy": "2.3.2",
+    "warp_binary_sha256": "ba985aa9cb4e5fa2881a0559dbfaaa213662e3d3106ea3c46703e037a30a285e"
+  },
+  "solve_seconds": 39.037500209058635,
+  "wall_seconds": 39.709887749981135,
+  "peak_rss_bytes": 3030433792,
+  "raw_sha256": "51784cf5ba1161ef718ea3ef2e90d8aa9577aa93bbfa61d650e4fa486fe99b88",
+  "geometry_sha256": "3b22b0e6a4f75a5f0dd4daf59ba0c817bef10d8e4591979f9de928fdf2a2c05d"
+}

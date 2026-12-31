@@ -1,12 +1,15 @@
 """Independent numerical archive regression, no Warp import/particle work."""
+import argparse
 import hashlib
+import os
+import sys
 import json
 from pathlib import Path
 import unittest
 import numpy as np
 
-D=Path(__file__).resolve().parent/"results"
-S=json.loads((D/"summary.json").read_text())
+D=Path(os.environ.get("MEMS_RF_PHASE1A_RESULTS",Path(__file__).resolve().parent/"results"))
+S=None
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -19,6 +22,10 @@ def area(z,f):
                      for i in range(len(z)-1)))
 
 class TestFieldArchive(unittest.TestCase):
+    def setUp(self):
+        global S
+        S=json.loads((D/"summary.json").read_text())
+
     def test_file_hashes_and_provenance(self):
         for name,h in S["files_sha256"].items():
             self.assertEqual(sha(D/name),h,name)
@@ -80,4 +87,8 @@ class TestFieldArchive(unittest.TestCase):
         self.assertTrue(all(S["screening_checks"].values()))
 
 if __name__=="__main__":
-    unittest.main()
+    p=argparse.ArgumentParser(add_help=False)
+    p.add_argument("--results-dir",type=Path,default=D)
+    a,rest=p.parse_known_args()
+    D=a.results_dir.resolve()
+    unittest.main(argv=[sys.argv[0],*rest])
