@@ -1,0 +1,685 @@
+{
+  "phase1a_baseline": "80bc0ed5f8f08fae502d7245f3fc78bde375d8fd",
+  "cases": {
+    "esq_single": {
+      "lobes": [
+        {
+          "threshold_fraction": 0.001,
+          "window_m": [
+            -0.0029575883495145633,
+            0.0030875922330097084
+          ],
+          "sample_indices": [
+            6,
+            99
+          ],
+          "samples": 94,
+          "endpoint_signed_fraction": [
+            0.0012094468975704206,
+            0.0013280408655619849
+          ],
+          "endpoint_jump_abs_fraction": [
+            0.0012094468975704206,
+            0.0013280408655619849
+          ],
+          "native_sample_interval_m": [
+            6.500194174757301e-05,
+            6.500194174757301e-05
+          ],
+          "edge_jump_over_native_step_per_m": [
+            18.606319519917694,
+            20.43078760199606
+          ],
+          "signed_area": 3711097.074591605,
+          "absolute_area": 3711097.074591605,
+          "simpson_abs_area": 3711105.506484548,
+          "excluded_absolute_area": 1004.6170716420747,
+          "threshold_interpolated_m": [
+            -0.003015199542259654,
+            0.0031480142515479355
+          ],
+          "zero_crossings_m": [],
+          "interpolated_threshold_extension_abs_area": 343.4526847464972,
+          "center_m": 0.0,
+          "polarity_sign": 1,
+          "peak_V_m2": 2563521663.0573215,
+          "peak_per_bias_V_m2_per_V": 6408804.157643304,
+          "peak_per_pole_difference_V_m2_per_V": 3204402.078821652,
+          "signed_full_area_V_m": 3712101.691663247,
+          "full_abs_area_V_m": 3712101.691663247,
+          "effective_length_m": 0.0014480477169972886,
+          "absolute_effective_length_m": 0.0014480477169972886,
+          "legacy_multiplier_ratio": 0.9986262401804237,
+          "full_window_m": [
+            -0.0033476,
+            0.0033475999999999996
+          ],
+          "full_endpoint_signed_fraction": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "legacy_centered_rel_l2": 7.0994964662200575e-06,
+      "onecell_centered_rel_l2": 2.6846630134407013e-09,
+      "rotated_reflected_rel_l2": 2.493853049008437e-14,
+      "raw_zero_crossings_m": [],
+      "max_axis_transverse_V_m": 0.18121110390012515
+    },
+    "esq_four": {
+      "lobes": [
+        {
+          "threshold_fraction": 0.001,
+          "window_m": [
+            -0.0029575883495145633,
+            0.003217596116504854
+          ],
+          "sample_indices": [
+            6,
+            101
+          ],
+          "samples": 96,
+          "endpoint_signed_fraction": [
+            0.001212444638783604,
+            0.0010358132674350175
+          ],
+          "endpoint_jump_abs_fraction": [
+            0.001212444638783604,
+            0.0010358132674350175
+          ],
+          "native_sample_interval_m": [
+            6.500194174757301e-05,
+            6.500194174757258e-05
+          ],
+          "edge_jump_over_native_step_per_m": [
+            18.652437237828718,
+            15.935112699517145
+          ],
+          "signed_area": 3699818.3010228476,
+          "absolute_area": 3699818.3010228476,
+          "simpson_abs_area": 3699825.5140465586,
+          "excluded_absolute_area": 828.4182705418207,
+          "threshold_interpolated_m": [
+            -0.0030158800767725934,
+            0.0032262994676835266
+          ],
+          "zero_crossings_m": [],
+          "interpolated_threshold_extension_abs_area": 187.53051516435215,
+          "center_m": 0.0033476,
+          "polarity_sign": 1,
+          "peak_V_m2": 2556903923.7748365,
+          "peak_per_bias_V_m2_per_V": 6392259.809437091,
+          "peak_per_pole_difference_V_m2_per_V": 3196129.9047185457,
+          "signed_full_area_V_m": 3700646.7192933895,
+          "full_abs_area_V_m": 3700646.7192933895,
+          "effective_length_m": 0.001447315515019434,
+          "absolute_effective_length_m": 0.001447315515019434,
+          "legacy_multiplier_ratio": 1.0012108692064552,
+          "full_window_m": [
+            -0.0033476,
+            0.003347599999999999
+          ],
+          "full_endpoint_signed_fraction": [
+            0.0,
+            0.0005146128497257149
+          ]
+        },
+        {
+          "threshold_fraction": 0.001,
+          "window_m": [
+            -0.002892586407766992,
+            0.0032175961165048523
+          ],
+          "sample_indices": [
+            6,
+            100
+          ],
+          "samples": 95,
+          "endpoint_signed_fraction": [
+            0.0012696593099731763,
+            0.001032692147024435
+          ],
+          "endpoint_jump_abs_fraction": [
+            0.0012696593099731763,
+            0.001032692147024435
+          ],
+          "native_sample_interval_m": [
+            6.500194174757258e-05,
+            6.500194174757258e-05
+          ],
+          "edge_jump_over_native_step_per_m": [
+            19.532636654205643,
+            15.887096896809235
+          ],
+          "signed_area": 3711428.917084261,
+          "absolute_area": 3711428.917084261,
+          "simpson_abs_area": 3711436.91703771,
+          "excluded_absolute_area": 782.6149654048495,
+          "threshold_interpolated_m": [
+            -0.0029530788062882172,
+            0.0032255652376405376
+          ],
+          "zero_crossings_m": [
+            -0.0032096608187375227
+          ],
+          "interpolated_threshold_extension_abs_area": 196.84535510369523,
+          "center_m": 0.010042800000000001,
+          "polarity_sign": -1,
+          "peak_V_m2": 2564828743.055243,
+          "peak_per_bias_V_m2_per_V": 6412071.857638108,
+          "peak_per_pole_difference_V_m2_per_V": 3206035.928819054,
+          "signed_full_area_V_m": 3712156.912494512,
+          "full_abs_area_V_m": 3712211.5320496657,
+          "effective_length_m": 0.0014473312974778046,
+          "absolute_effective_length_m": 0.0014473525930731935,
+          "legacy_multiplier_ratio": 0.9981173234009024,
+          "full_window_m": [
+            -0.0032825980582524283,
+            0.0033475999999999975
+          ],
+          "full_endpoint_signed_fraction": [
+            -0.0002690141189930052,
+            0.0005130800292445352
+          ]
+        },
+        {
+          "threshold_fraction": 0.001,
+          "window_m": [
+            -0.002892586407766991,
+            0.003217596116504854
+          ],
+          "sample_indices": [
+            6,
+            100
+          ],
+          "samples": 95,
+          "endpoint_signed_fraction": [
+            0.0012696420301418578,
+            0.0010326523611808097
+          ],
+          "endpoint_jump_abs_fraction": [
+            0.0012696420301418578,
+            0.0010326523611808097
+          ],
+          "native_sample_interval_m": [
+            6.500194174757258e-05,
+            6.500194174757432e-05
+          ],
+          "edge_jump_over_native_step_per_m": [
+            19.532370818588216,
+            15.886484825191323
+          ],
+          "signed_area": 3711422.149266893,
+          "absolute_area": 3711422.149266893,
+          "simpson_abs_area": 3711430.14935039,
+          "excluded_absolute_area": 782.5890124752186,
+          "threshold_interpolated_m": [
+            -0.0029530741956593594,
+            0.0032255553127055704
+          ],
+          "zero_crossings_m": [
+            -0.0032096497780812277
+          ],
+          "interpolated_threshold_extension_abs_area": 196.80400739705132,
+          "center_m": 0.016738,
+          "polarity_sign": 1,
+          "peak_V_m2": 2564824710.167369,
+          "peak_per_bias_V_m2_per_V": 6412061.775418422,
+          "peak_per_pole_difference_V_m2_per_V": 3206030.887709211,
+          "signed_full_area_V_m": 3712150.096763405,
+          "full_abs_area_V_m": 3712204.7382793683,
+          "effective_length_m": 0.0014473309158508406,
+          "absolute_effective_length_m": 0.0014473522200420185,
+          "legacy_multiplier_ratio": 0.9981188928240425,
+          "full_window_m": [
+            -0.0032825980582524283,
+            0.003347599999999999
+          ],
+          "full_endpoint_signed_fraction": [
+            -0.00026906324735441554,
+            0.0005130237496192812
+          ]
+        },
+        {
+          "threshold_fraction": 0.001,
+          "window_m": [
+            -0.002892586407766993,
+            0.0030875922330097054
+          ],
+          "sample_indices": [
+            6,
+            98
+          ],
+          "samples": 93,
+          "endpoint_signed_fraction": [
+            0.001266555966800235,
+            0.0013240289967819529
+          ],
+          "endpoint_jump_abs_fraction": [
+            0.001266555966800235,
+            0.0013240289967819529
+          ],
+          "native_sample_interval_m": [
+            6.500194174757432e-05,
+            6.500194174757085e-05
+          ],
+          "edge_jump_over_native_step_per_m": [
+            19.484894339291014,
+            20.369068387582935
+          ],
+          "signed_area": 3722704.2485280065,
+          "absolute_area": 3722704.2485280065,
+          "simpson_abs_area": 3722713.480384452,
+          "excluded_absolute_area": 958.8243324165232,
+          "threshold_interpolated_m": [
+            -0.002952530324751817,
+            0.0031474560184338407
+          ],
+          "zero_crossings_m": [
+            -0.0032096716790840935
+          ],
+          "interpolated_threshold_extension_abs_area": 353.5626021779911,
+          "center_m": 0.0234332,
+          "polarity_sign": -1,
+          "peak_V_m2": 2571444646.90444,
+          "peak_per_bias_V_m2_per_V": 6428611.6172611,
+          "peak_per_pole_difference_V_m2_per_V": 3214305.80863055,
+          "signed_full_area_V_m": 3723608.468929975,
+          "full_abs_area_V_m": 3723663.072860423,
+          "effective_length_m": 0.001448060907479589,
+          "absolute_effective_length_m": 0.0014480821422086796,
+          "legacy_multiplier_ratio": 0.995549331805288,
+          "full_window_m": [
+            -0.0032825980582524283,
+            0.0033475999999999957
+          ],
+          "full_endpoint_signed_fraction": [
+            -0.00026830357312806476,
+            -0.0
+          ]
+        }
+      ],
+      "legacy_centered_rel_l2": 6.80706817141353e-06,
+      "onecell_centered_rel_l2": 2.571532100841642e-09,
+      "rotated_reflected_rel_l2": null,
+      "raw_zero_crossings_m": [
+        0.006833139181262478,
+        0.013528350221918771,
+        0.020223528320915906
+      ],
+      "max_axis_transverse_V_m": 0.1812345811202931
+    },
+    "rf_two": {
+      "crop": {
+        "threshold_fraction": 0.001,
+        "window_m": [
+          -0.002427544240817136,
+          0.002370341065516673
+        ],
+        "sample_indices": [
+          342,
+          438
+        ],
+        "samples": 97,
+        "endpoint_signed_fraction": [
+          -0.0011018963016741193,
+          -0.001069229060325292
+        ],
+        "endpoint_jump_abs_fraction": [
+          0.0011018963016741193,
+          0.001069229060325292
+        ],
+        "native_sample_interval_m": [
+          4.997797194097745e-05,
+          4.9977971940977015e-05
+        ],
+        "edge_jump_over_native_step_per_m": [
+          22.047639367508292,
+          21.394006575297414
+        ],
+        "signed_area": -4977.6627115544,
+        "absolute_area": 4977.6627115544,
+        "simpson_abs_area": 4977.667100113341,
+        "excluded_absolute_area": 11.649022172704463,
+        "threshold_interpolated_m": [
+          -0.0024585833288329486,
+          0.002385079475812227
+        ],
+        "zero_crossings_m": [],
+        "interpolated_threshold_extension_abs_area": 0.10943117473006357,
+        "peak_V_m": 2286052.9882079544,
+        "peak_per_bias_m_inverse": 457.2105976415909,
+        "integral_normalization_m_inverse": 459.26233268105005,
+        "legacy_integral_per_requested_V": 1.4312771878387547,
+        "signed_integral_V": -4977.6627115544,
+        "absolute_integral_V": 4977.6627115544,
+        "potential_drop_V": -4977.675877231223,
+        "integral_potential_rel_error": 2.6449445781998447e-06,
+        "effective_length_m": 0.0021774047833669893,
+        "simpson_effective_length_m": 0.002177406703077059,
+        "midpoint_index": 472,
+        "midpoint_position_m": 0.004069592111509897,
+        "midpoint_signed_fraction": -2.6845580478680888e-05,
+        "signed_fraction_of_applied_voltage": -0.99553254231088,
+        "absolute_fraction_of_applied_voltage": 0.99553254231088,
+        "field_jump_V_m": [
+          2518.993333137414,
+          2444.314288435417
+        ]
+      },
+      "global_signed_integral_V": 0.0,
+      "global_potential_drop_V": 0.0,
+      "global_zero_crossings_m": [
+        0.007850555483460543
+      ],
+      "max_axis_transverse_V_m": 0.0,
+      "children": [
+        {
+          "query_count": 145,
+          "query_spacing_m": 1.6666666666666566e-05,
+          "query_vs_root_interp_rel_l2": 0.0008931466834436834,
+          "query_integral_V": -4591.276638184285,
+          "query_potential_drop_V": -4591.583063463869
+        },
+        {
+          "query_count": 145,
+          "query_spacing_m": 1.6666666666666566e-05,
+          "query_vs_root_interp_rel_l2": 0.0008984713241093903,
+          "query_integral_V": 4595.628726386965,
+          "query_potential_drop_V": 4596.048221708423
+        }
+      ]
+    },
+    "rf_two_fine": {
+      "crop": {
+        "threshold_fraction": 0.001,
+        "window_m": [
+          -0.002427544240817136,
+          0.002370341065516673
+        ],
+        "sample_indices": [
+          684,
+          876
+        ],
+        "samples": 193,
+        "endpoint_signed_fraction": [
+          -0.0010563209673987851,
+          -0.0010253326748976557
+        ],
+        "endpoint_jump_abs_fraction": [
+          0.0010563209673987851,
+          0.0010253326748976557
+        ],
+        "native_sample_interval_m": [
+          2.498898597048894e-05,
+          2.4988985970488507e-05
+        ],
+        "edge_jump_over_native_step_per_m": [
+          42.27146186108795,
+          41.03138383080262
+        ],
+        "signed_area": -4978.201928680729,
+        "absolute_area": 4978.201928680729,
+        "simpson_abs_area": 4978.2030054398065,
+        "excluded_absolute_area": 11.25413799119633,
+        "threshold_interpolated_m": [
+          -0.0024440812079774077,
+          0.00237544079092932
+        ],
+        "zero_crossings_m": [],
+        "interpolated_threshold_extension_abs_area": 0.050787273897740765,
+        "peak_V_m": 2291123.198684186,
+        "peak_per_bias_m_inverse": 458.2246397368372,
+        "integral_normalization_m_inverse": 460.2310696728519,
+        "legacy_integral_per_requested_V": 1.4282645030185686,
+        "signed_integral_V": -4978.201928680729,
+        "absolute_integral_V": 4978.201928680729,
+        "potential_drop_V": -4978.205158957961,
+        "integral_potential_rel_error": 6.488839108248034e-07,
+        "effective_length_m": 0.002172821580061586,
+        "simpson_effective_length_m": 0.0021728220500315458,
+        "midpoint_index": 945,
+        "midpoint_position_m": 0.0040945810974803865,
+        "midpoint_signed_fraction": -4.5097805627028823e-08,
+        "signed_fraction_of_applied_voltage": -0.9956403857361458,
+        "absolute_fraction_of_applied_voltage": 0.9956403857361458,
+        "field_jump_V_m": [
+          2420.1614736638785,
+          2349.1634778269295
+        ]
+      },
+      "global_signed_integral_V": 2.2737367544323206e-13,
+      "global_potential_drop_V": 0.0,
+      "global_zero_crossings_m": [
+        0.007615040906972171
+      ],
+      "max_axis_transverse_V_m": 0.0,
+      "children": [
+        {
+          "query_count": 289,
+          "query_spacing_m": 8.333333333333283e-06,
+          "query_vs_root_interp_rel_l2": 0.00020102028588386587,
+          "query_integral_V": -4595.583125926672,
+          "query_potential_drop_V": -4595.67760087381
+        },
+        {
+          "query_count": 289,
+          "query_spacing_m": 8.33333333333415e-06,
+          "query_vs_root_interp_rel_l2": 0.00020142363527352408,
+          "query_integral_V": 4595.396318714566,
+          "query_potential_drop_V": 4595.488075080619
+        }
+      ]
+    },
+    "rf_two_native": {
+      "crop": {
+        "threshold_fraction": 0.001,
+        "window_m": [
+          -0.002427544240817136,
+          0.002370341065516673
+        ],
+        "sample_indices": [
+          342,
+          438
+        ],
+        "samples": 97,
+        "endpoint_signed_fraction": [
+          -0.0011018963016741193,
+          -0.001069229060325292
+        ],
+        "endpoint_jump_abs_fraction": [
+          0.0011018963016741193,
+          0.001069229060325292
+        ],
+        "native_sample_interval_m": [
+          4.997797194097745e-05,
+          4.9977971940977015e-05
+        ],
+        "edge_jump_over_native_step_per_m": [
+          22.047639367508292,
+          21.394006575297414
+        ],
+        "signed_area": -4977.6627115544,
+        "absolute_area": 4977.6627115544,
+        "simpson_abs_area": 4977.667100113341,
+        "excluded_absolute_area": 11.649022172704463,
+        "threshold_interpolated_m": [
+          -0.0024585833288329486,
+          0.002385079475812227
+        ],
+        "zero_crossings_m": [],
+        "interpolated_threshold_extension_abs_area": 0.10943117473006357,
+        "peak_V_m": 2286052.9882079544,
+        "peak_per_bias_m_inverse": 457.2105976415909,
+        "integral_normalization_m_inverse": 459.26233268105005,
+        "legacy_integral_per_requested_V": 1.4312771878387547,
+        "signed_integral_V": -4977.6627115544,
+        "absolute_integral_V": 4977.6627115544,
+        "potential_drop_V": -4977.675877231223,
+        "integral_potential_rel_error": 2.6449445781998447e-06,
+        "effective_length_m": 0.0021774047833669893,
+        "simpson_effective_length_m": 0.002177406703077059,
+        "midpoint_index": 472,
+        "midpoint_position_m": 0.004069592111509897,
+        "midpoint_signed_fraction": -2.6845580478680888e-05,
+        "signed_fraction_of_applied_voltage": -0.99553254231088,
+        "absolute_fraction_of_applied_voltage": 0.99553254231088,
+        "field_jump_V_m": [
+          2518.993333137414,
+          2444.314288435417
+        ]
+      },
+      "global_signed_integral_V": 0.0,
+      "global_potential_drop_V": 0.0,
+      "global_zero_crossings_m": [
+        0.007850555483460543
+      ],
+      "max_axis_transverse_V_m": 0.0,
+      "children": [
+        {
+          "query_count": 145,
+          "query_spacing_m": 1.6666666666666566e-05,
+          "query_vs_root_interp_rel_l2": 0.0008931466834436834,
+          "query_integral_V": -4591.276638184285,
+          "query_potential_drop_V": -4591.583063463869,
+          "native_count": 157,
+          "native_spacing_m": 1.665932398032567e-05,
+          "native_extent_m": [
+            0.002191981786515692,
+            0.004790836327446507
+          ],
+          "native_integral_V": -4722.837853919767,
+          "native_potential_drop_V": -4722.837853919768,
+          "native_vs_root_interp_rel_l2": 0.0023473112732233436,
+          "native_peak_V_m": 2286195.43052936,
+          "hybrid_diagnostic_integral_V": -4979.4274835123215,
+          "hybrid_peak_V_m": 2286195.43052936,
+          "hybrid_integral_relative_change": 0.00035453827633302737
+        },
+        {
+          "query_count": 145,
+          "query_spacing_m": 1.6666666666666566e-05,
+          "query_vs_root_interp_rel_l2": 0.0008984713241093903,
+          "query_integral_V": 4595.628726386965,
+          "query_potential_drop_V": 4596.048221708423,
+          "native_count": 157,
+          "native_spacing_m": 1.665932398032567e-05,
+          "native_extent_m": [
+            0.01038836918483595,
+            0.012987223725766762
+          ],
+          "native_integral_V": 4723.80640208257,
+          "native_potential_drop_V": 4723.80640208257,
+          "native_vs_root_interp_rel_l2": 0.002348270113832822,
+          "native_peak_V_m": 2291875.708068031
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "rf_mesh_root_rel_l2": 0.0021452532481820853,
+    "rf_peak_relative_change": 0.0022178884314516534,
+    "rf_signed_area_relative_change": 0.00010832737322230557,
+    "rf_effective_length_relative_change": -0.0021048926411909585,
+    "esq_phase1a": {
+      "peak": 194291870.75218123,
+      "signed_area": 298709.6451635258,
+      "absolute_area": 298709.6451635258,
+      "simpson_area": 298710.4980822279,
+      "effective_length_m": 0.001537427397281738,
+      "peak_per_reference_volt": 1942918.7075218123,
+      "one_cell_vs_centered_rel_l2": 1.28780376358361e-08,
+      "legacy_division_vs_centered_rel_l2": 8.20195572077917e-06,
+      "mirror_z_rel_l2": 0.09855120506228288,
+      "rotated_xy_reflected_z_rel_l2": 3.635647988034598e-05,
+      "ex_odd_parity_rel_l2": 1.640381319927095e-05,
+      "ey_odd_parity_rel_l2": 1.6411713904911806e-05,
+      "on_axis_transverse_field_max_V_m": 0.03557362768802363,
+      "central_gradient_V_m2": 194094046.29967755,
+      "end_gradient_V_m2": [
+        0.0,
+        0.0
+      ],
+      "historical_6_40e6_scale_ratio": 3.294013267370915
+    },
+    "rf_phase1a_differential": {
+      "peak": 2290929.530699873,
+      "signed_area": 4778.942214427345,
+      "absolute_area": 4778.942214427345,
+      "simpson_area": 4779.6449759824945,
+      "effective_length_m": 0.0020860275928991107,
+      "peak_per_reference_volt": 458.1859061399746,
+      "window_m": [
+        -0.0014999999999999998,
+        0.0015000000000000002
+      ],
+      "samples": 61,
+      "reaches_domain_boundary": false,
+      "threshold_fraction": 0.001,
+      "potential_rise_V": 4781.050499092792,
+      "integral_potential_rel_error": 0.00044096682640085497,
+      "legacy_657_integral_per_requested_V": 1.3712120638872798,
+      "integral_normalization_per_m": 479.3800443503358
+    },
+    "esq_four_peak_coefficient_range": [
+      6392259.809437091,
+      6428611.6172611
+    ],
+    "rf_native_exact_root_replay": true
+  },
+  "screening_checks": {
+    "esq_clearance_confirmed": true,
+    "esq_centered_gradient_agreement": true,
+    "esq_isolated_rotated_symmetry": true,
+    "rf_crop_integral_potential_agreement": true,
+    "rf_mesh_peak_and_area_lt_1pct": true,
+    "rf_native_integral_identity": true,
+    "rf_native_exact_root_replay": true
+  },
+  "successful_cases": [
+    "esq_single",
+    "esq_four",
+    "rf_two",
+    "rf_two_fine",
+    "rf_two_native"
+  ],
+  "failed_attempts": [],
+  "original_attempt_log_sha256": {
+    "esq_four.log": "5eb44f629b1566c0271d5bc6c6ccc57aa1b074515fbe2808a77d0d53189944c0",
+    "esq_single.log": "dd84bba0d9f208b3c2d636c4fb7cbc08f897da5c3f2810b214757c6d8b1b7e8a",
+    "rf_two.log": "7603fd4afff6ba92924a385e1595c97610b5ff877d536daf416bd9f61550ad51",
+    "rf_two_fine.log": "3cf8eac874c84b0c415098eacff8a5d2765f7595d321becba8dd535cc5b5a7d2",
+    "rf_two_native.log": "657ed3e52a43a3e759d704c187d83e57677cdc8646060e95f311a7398d082cd5"
+  },
+  "analysis_sha256": "994519e3e4299a4992a0b17996681cf9017f192c5c790905e88c347ecc9199c2",
+  "files_sha256": {
+    "calibration_profiles.pdf": "007bbd8d3d90acb478c591e9b2000d542e35bf869ce52c2ae66442cbae4581f7",
+    "esq_actual_conductors.pdf": "401f5d1c1e60983274960c38990712288bb58b7a7906ecba93aa1cd9926d1dff",
+    "esq_four.log": "5cce8f3c3fd41e7253529096a7320eb58a31c4e1d3c4344b781ea11271461aaa",
+    "esq_four_geometry.npz": "3b22b0e6a4f75a5f0dd4daf59ba0c817bef10d8e4591979f9de928fdf2a2c05d",
+    "esq_four_manifest.json": "148429da6ec55fec92533937f09b2bda4b29aede4749b05cb0e77b1d3acf76d1",
+    "esq_four_raw_profiles.npz": "51784cf5ba1161ef718ea3ef2e90d8aa9577aa93bbfa61d650e4fa486fe99b88",
+    "esq_single.log": "2fa585c5902ebc0fcc99a908f6d2746c70a0fd110a7887e15fb25b3c3d346fee",
+    "esq_single_geometry.npz": "e9c79d83da966e58804be677c2cf993453fe252aa576e1314caafe1f6d0e4f43",
+    "esq_single_manifest.json": "1d284e8d26973f48f34f728c98e12aece02f97270ee7fedf62ffb84d4e41c47d",
+    "esq_single_raw_profiles.npz": "d61f6eb392104d756da3fbb7891bdff4054ff79a2138f112a2e560440f307d20",
+    "historical_rf_first_gap_abs_peak.npy": "6f1805ea17b0c7c5ba255045b39e0646e545e1487f826ab5cf301c59014ea493",
+    "historical_rf_first_gap_signed_peak.npy": "103ade565c638c717e97aa3ecd67618a2246f67987dad07e4ba60ad4df6f883f",
+    "historical_rf_first_gap_z.npy": "edd6272f0e70d13e95e8512c44137d33cbe260f47904d98d0941a450225b487d",
+    "optimized_esq_gradient_signed_peak.npy": "07a18da12bed6452a9b1eb34becb48588558d3078b21b8ef564eedfdce037bb1",
+    "optimized_esq_z.npy": "042af74e462ce2decc0fd5c5a1895976112db3e59a6d4b6be56eccb781c184b9",
+    "rf_support_and_native.pdf": "d3ea9899ef443c5c19c8872c42ac9497b92938c747b35fd02d2c75fc3cd07613",
+    "rf_two.log": "e7311e9b63541f7d709e3713affc0de370a9ef35caa20794fe20b7d21723ad29",
+    "rf_two_fine.log": "5cb9e7309b6b7267207f0571817fcce8fb56b74838724506e0fe81e8dc882bf5",
+    "rf_two_fine_manifest.json": "7893869143059e3c80d34e474753356538c8d63614054e05120642c338c83ed9",
+    "rf_two_fine_raw_profiles.npz": "65d3b3ca215703a603d4847a51e23f1f492d28447c8c601384c05e3b43f907cc",
+    "rf_two_manifest.json": "885afcbce5421e5b2dbcb26cfd3e6d166c3f1565c39c26c4eaccbe9705ec6fbd",
+    "rf_two_native.log": "b8031cad59aacbcebfec5433336fe3aab755f20c9a6d5e00337727454078791e",
+    "rf_two_native_manifest.json": "fbf6571c1b6237e437171647cef39be51c0053d1dfa863e0d67975c44e7d21df",
+    "rf_two_native_raw_profiles.npz": "7d3d9dc92cb67b46e40ce8b41db3ddbde2cae07e093c490512df24dd63134c62",
+    "rf_two_raw_profiles.npz": "5bcf28c9c492efe31b9f6479846f7ba64306be518d6630c2747817e89a52450e"
+  },
+  "numpy": "2.3.2",
+  "scipy": "1.16.0",
+  "matplotlib": "3.10.3"
+}
