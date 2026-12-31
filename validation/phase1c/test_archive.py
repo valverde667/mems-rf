@@ -49,6 +49,10 @@ class Calibration(unittest.TestCase):
             self.assertTrue(np.all(b[:,2]<=r+1e-12) and np.all(b[:,3]>=r-1e-12))
             self.assertEqual(g["overlap_sampled"],[0,0,0])
             self.assertTrue(min(g["same_polarity_prong_contact_pixels"])>0)
+            grid=d["grid_m"];mi=len(grid)//2;span=abs(grid)>=1.24e-3
+            masks=d["polarity_masks"]
+            self.assertTrue(np.all(masks[0,span,mi]==1))
+            self.assertTrue(np.all(masks[2,mi,span]==-1))
             self.assertGreater(g["adjacent_full_cylinder_separation_m"],0)
             self.assertTrue(max(g["rod_outer_extent_sampled_m"])<=g["clip_half_width_m"]+1e-12)
             if row["mode"]=="fixed":self.assertAlmostEqual(r,.55e-3,places=11)

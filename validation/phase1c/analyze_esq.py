@@ -68,8 +68,8 @@ def main(source,out):
             if subset:groups[f"{mode}_dx{dx}"]=root(subset)
     # additional independent refinement with the finest grid and reduced dz
     for mode in ("literal","fixed"):
-        subset=[r for r in rows if r["mode"]==mode and r["dx_um"]<9 and abs(r["half_extent_mm"]-3.3476)<1e-4]
-        if subset:groups[f"{mode}_fine"]=root(subset)
+        subset=[r for r in rows if r["mode"]==mode and r["dx_um"]<9 and r["dz_um"]<40 and abs(r["half_extent_mm"]-3.3476)<1e-4]
+        if subset:groups[f"{mode}_joint"]=root(subset)
     # Save all spectra sensitivity as full manifests, and summarize angular, radius and interpolation sensitivity at the best sample.
     sensitivity={}
     for k,v in groups.items():
@@ -82,18 +82,19 @@ def main(source,out):
     fig,axes=plt.subplots(1,3,figsize=(12,4),layout="constrained")
     for ax,mode,history in zip(axes,["infinite_2d","literal","fixed"],[1.145,1.304,1.304]):
         rs=[r for r in rows if r["mode"]==mode and abs(r["half_extent_mm"]-(3 if mode=="infinite_2d" else 3.3476))<1e-4]
-        for dx in sorted({r["dx_um"] for r in rs}):
-            q=sorted([r for r in rs if r["dx_um"]==dx],key=lambda r:r["ratio"])
-            ax.plot([r["ratio"] for r in q],[r["A6"] for r in q],"o-",ms=3,label=f"{dx:g} µm x/y")
+        for dx,joint in sorted({(r["dx_um"],r.get("dz_um",65)<40) for r in rs}):
+            q=sorted([r for r in rs if r["dx_um"]==dx and (r.get("dz_um",65)<40)==joint],key=lambda r:r["ratio"])
+            lbl=f"{dx:g} µm x/y" + ("; 32.5 µm z" if joint else "")
+            ax.plot([r["ratio"] for r in q],[r["A6"] for r in q],"o-",ms=3,label=lbl)
         ax.axhline(0,color="k",lw=.7);ax.axvline(history,ls="--",color="grey",label="historical")
         ax.set(xlabel="$R/r_p$ (nominal)",ylabel="$A_6/A_2$",title=mode.replace("_"," "));ax.legend(fontsize=8)
     fig.savefig(out/"esq_optimization.pdf");plt.close(fig)
     fig,axes=plt.subplots(1,2,figsize=(9,4),layout="constrained")
     for ax,mode in zip(axes,["literal","fixed"]):
-        rs=[r for r in rows if r["mode"]==mode and abs(r["half_extent_mm"]-3.3476)<1e-4 and r["dz_um"]>55]
-        for dx in sorted({r["dx_um"] for r in rs}):
-            q=sorted([r for r in rs if r["dx_um"]==dx],key=lambda r:r["ratio"])
-            ax.semilogy([r["ratio"] for r in q],[abs(r["A6"]) for r in q],"o-",ms=3,label=f"{dx:g} µm")
+        rs=[r for r in rows if r["mode"]==mode and abs(r["half_extent_mm"]-3.3476)<1e-4]
+        for dx,joint in sorted({(r["dx_um"],r["dz_um"]<40) for r in rs}):
+            q=sorted([r for r in rs if r["dx_um"]==dx and (r["dz_um"]<40)==joint],key=lambda r:r["ratio"])
+            ax.semilogy([r["ratio"] for r in q],[abs(r["A6"]) for r in q],"o-",ms=3,label=f"{dx:g} µm" + ("; z refined" if joint else ""))
         ax.axvline(1.304,color="grey",ls="--",label="historical")
         ax.set(xlabel="$R/r_p$ (nominal)",ylabel="$|A_6/A_2|$",title=mode);ax.legend(fontsize=8)
     fig.savefig(out/"esq_absolute_objective.pdf");plt.close(fig)
