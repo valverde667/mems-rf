@@ -35,6 +35,7 @@ wp.w3d.bound0=wp.periodic if inf else wp.dirichlet
 wp.w3d.boundnz=wp.w3d.bound0
 wp.w3d.boundxy=wp.dirichlet if inf else wp.periodic
 wp.w3d.l4symtry=False;wp.f3d.mgtol=1e-8
+if inf: wp.f3d.mgmaxiters=1500
 solver=wp.MRBlock3D();wp.registersolver(solver)
 center=1.27*mm if a.mode=="literal" else rp+R
 clear=center-R
@@ -92,6 +93,8 @@ else:
               aperture_brackets_m=rays,geometry_sha256=sha(a.output/"geometry.npz"))
 wp.installconductor(conductor)
 ts=time.monotonic();wp.generate();solve_s=time.monotonic()-ts
+print('SOLVER_ERROR',float(solver.mgerror),flush=True)
+assert solver.mgerror<=1e-8, solver.mgerror
 x,y,z=[np.asarray(v).copy() for v in (wp.w3d.xmesh,wp.w3d.ymesh,wp.w3d.zmesh)]
 ix,iy=np.argmin(abs(x)),np.argmin(abs(y));dx=x[1]-x[0];dy=y[1]-y[0]
 # Keep centered gradient, source one-cell gradient and longitudinally integrated
@@ -122,7 +125,7 @@ np.savez_compressed(raw,x_m=x,y_m=y,z_m=z,integrated_Ex_V_m=exi,integrated_Ey_V_
 manifest=dict(mode=a.mode,ratio=a.ratio,phase1b_baseline="0291f0b6f6a858061c618ea4082b5842a2433cb1",driver_sha256=sha(__file__),multipoles_sha256=sha(Path(__file__).with_name("multipoles.py")),legacy_geometry_sha256=sha(src),geometry=geom,
  mesh=dict(nx=len(x)-1,ny=len(y)-1,nz=len(z)-1,dx_m=float(dx),dy_m=float(dy),dz_m=float(z[1]-z[0]),x_extent_m=[float(x[0]),float(x[-1])],z_extent_m=[float(z[0]),float(z[-1])],boundary_xy="Dirichlet" if inf else "periodic",boundary_z="periodic" if inf else "Dirichlet",mgtol=1e-8),
  environment=dict(python=sys.version,platform=platform.platform(),warp=md.version("warp"),numpy=np.__version__,scipy=md.version("scipy"),warp_binary_sha256=sha(Path(wp.__file__).parent/"warpC.cpython-311-darwin.so")),
- peak_grid_field_V_m=peak,peak_grid_field_xyz_m=[float(v[i]) for v,i in zip((x,y,z),midx)],peak_gradient_V_m2=float(g[np.argmax(abs(g))]),center_gradient_V_m2=float(g[len(g)//2]),effective_length_m=float(leff),pole_bias_V=V,
+ solver_error=float(solver.mgerror),peak_grid_field_V_m=peak,peak_grid_field_xyz_m=[float(v[i]) for v,i in zip((x,y,z),midx)],peak_gradient_V_m2=float(g[np.argmax(abs(g))]),center_gradient_V_m2=float(g[len(g)//2]),effective_length_m=float(leff),pole_bias_V=V,
  axial_gradient_relative_variation=float(np.ptp(g)/np.max(abs(g))),solver_s=solve_s,wall_s=time.monotonic()-start,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,particle_steps=int(wp.top.it),fields_sha256=sha(raw),spectra=checks)
 (a.output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 print("RESULT",a.mode,a.ratio,float(leff),next(c["A_over_A2"][5] for c in checks if c["key"]=="r0.530_n1024_order1"),solve_s,flush=True)
