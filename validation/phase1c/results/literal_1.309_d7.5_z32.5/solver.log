@@ -1,0 +1,79 @@
+# Warp
+# Origin date: Wed, 30 Jul 2025 00:43:30 +0000
+# Local date: Thu, 7 Aug 2025 17:10:35 -0700
+# Commit hash: 2b87a1f0
+# <HOME>/work/mems/.mems/lib/python3.11/site-packages/warp-5.0-py3.11-macosx-15.5-arm64.egg/warp/warp.py
+# <HOME>/work/mems/.mems/lib/python3.11/site-packages/warp-5.0-py3.11-macosx-15.5-arm64.egg/warp/warpC.cpython-311-darwin.so
+# Mon Jan 12 21:03:28 1970
+# import warp time 0.3145759589970112 seconds
+# For more help, type warphelp()
+ ***  particle simulation package W3D generating
+ ---  Resetting lattice array sizes
+ ---  Allocating space for particles
+ ---  Loading particles
+ ---  Setting charge density
+ ---  done
+ ---  Allocating Win_Moments
+ ---  Allocating Z_Moments
+ ---  Allocating Lab_Moments
+ Atomic number of ion =  0.0000E+00
+ Charge state of ion  =  0.0000E+00
+ Initial X, Y emittances =  0.0000E+00,   0.0000E+00 m-rad
+ Initial X,Y envelope radii  =  0.0000E+00,   0.0000E+00 m
+ Initial X,Y envelope angles =  0.0000E+00,   0.0000E+00 rad
+ Input beam current =  0.0000E+00 amps
+ Current density =  0.0000E+00 amps/m**2
+ Charge density =  0.0000E+00 Coul/m**3
+ Number density =  0.0000E+00
+ Plasma frequency     =  0.0000E+00 1/s
+    times dt          =  0.0000E+00
+    times quad period =  0.0000E+00
+ Plasma period        =  6.2832E+36 s
+ X-, Y-Thermal Velocities     =  0.0000E+00,   0.0000E+00 m/s
+    times dt                  =  0.0000E+00,   0.0000E+00 m
+    times dt/dx, dt/dy (X, Y) =  0.0000E+00,   0.0000E+00
+ X-, Y-Debye Wavelengths  =  0.0000E+00,   0.0000E+00 m
+    over dx, dy (X and Y) =  0.0000E+00,   0.0000E+00
+ Longitudinal thermal velocity (rms) =  0.0000E+00 m/s
+    times dt                   =  0.0000E+00 m
+    times dt/dz                =  0.0000E+00
+ Longitudinal Debye wavelength =  0.0000E+00 m
+    over dz                    =  0.0000E+00
+ Beam velocity =  0.0000E+00 m/s
+    over c     =  0.0000E+00
+ Kinetic energy =  0.0000E+00 eV
+ Weight of simulation particles =  0.0000E+00
+ Number of simulation particles =            0
+ Number of real particles =  0.0000E+00
+ Total mass =  0.0000E+00 kg
+ Total charge =  0.0000E+00 Coul
+ Generalized perveance =  0.0000E+00
+ Characteristic current =  0.0000E+00 amps
+ Budker parameter =  0.0000E+00
+ Timestep size dt =  0.0000E+00 s
+ Tune length =  0.0000E+00
+ Undep. X-, Y-Betatron frequencies  =  6.2832E+36,   6.2832E+36 1/s
+ Undep. X-, Y-Betatron periods      =  0.0000E+00,   0.0000E+00 s
+ Undep. X-, Y-Betatron wavelengths  =  0.0000E+00,   0.0000E+00 m
+ Dep.   X-, Y-Betatron frequencies  =  6.2832E+36,   6.2832E+36 1/s
+ Dep.   X-, Y-Betatron periods      =  0.0000E+00,   0.0000E+00 s
+ X-, Y-Tune Depressions (sigma/sigma0) =  0.0000E+00,   0.0000E+00
+ Space charge wave velocity =  0.0000E+00 m/s
+ Effective wall radius =  2.1213E-03 m
+ Geometric factor =  7.0582E+01
+ X-, Y-Emittance over Space charge forces =  0.0000E+00,   0.0000E+00
+ Number of grid points in x =      400
+ Number of grid points in y =      400
+ Number of grid points in z =      206
+ Grid spacing in x =  7.5000E-06 m
+ Grid spacing in y =  7.5000E-06 m
+ Grid spacing in z =  3.2501E-05 m
+ Bend radius =  0.0000E+00 m
+ Bending field =  0.0000E+00 T
+ Bend length =  0.0000E+00 m
+ Straight section length =  0.0000E+00 m
+ Z at start of first bend =  0.0000E+00 m
+Multigrid: Error converged to   8.851E-09 in   135 v-cycles             
+it =      0 time = 0.0000E+00 pz = 0.0000E+00 ese = 0.0000E+00 ek = 0.0000E+00 et = 0.0000E+00
+SOLVER_ERROR 8.850975063978694e-09
+RESULT literal 1.309 0.001442719968079666 -0.002423966705753745 48.86163862515241
