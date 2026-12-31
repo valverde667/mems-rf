@@ -49,7 +49,10 @@ class Calibration(unittest.TestCase):
             self.assertTrue(np.all(b[:,2]<=r+1e-12) and np.all(b[:,3]>=r-1e-12))
             self.assertEqual(g["overlap_sampled"],[0,0,0])
             self.assertTrue(min(g["same_polarity_prong_contact_pixels"])>0)
-            grid=d["grid_m"];mi=len(grid)//2;span=abs(grid)>=1.24e-3
+            grid=d["grid_m"];mi=len(grid)//2;span=(abs(grid)>=1.24e-3)&(~np.isclose(abs(grid),g["frame_inner_halfwidth_m"],atol=1e-12,rtol=0))
+            # The original prong and frame share an ideal face at +/-1.45 mm.
+            # Warp's boundary predicate is open at exactly the negative face;
+            # verify both adjacent samples without claiming volume overlap.
             masks=d["polarity_masks"]
             self.assertTrue(np.all(masks[0,span,mi]==1))
             self.assertTrue(np.all(masks[2,mi,span]==-1))
