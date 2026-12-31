@@ -27,7 +27,12 @@ def main(source,out):
         mf=d/"manifest.json"
         if not mf.exists() or json.loads(mf.read_text()).get("mode")=="infinite":
             # 3D periodic infinite attempts were not converged and are not used.
-            failures.append(dict(id=d.name,reported_solver_residuals=residuals,reason="not accepted: missing completed manifest or unconverged 3D periodic trial"))
+            failure=dict(id=d.name,reported_solver_residuals=residuals,reason="not accepted: missing completed manifest or unconverged 3D periodic trial")
+            if mf.exists():
+                raw=json.loads(mf.read_text())
+                failure.update(solver_s=raw.get("solver_s"),wall_s=raw.get("wall_s"),peak_rss_bytes=raw.get("peak_rss_bytes"),fields_sha256=raw.get("fields_sha256"))
+                shutil.copy2(mf,out/(d.name+"_failed_manifest.json"))
+            failures.append(failure)
             if log.exists(): (out/(d.name+".log")).write_text(logtext.replace(str(Path.home()),"<HOME>").rstrip()+"\n")
             continue
         m=json.loads(mf.read_text());assert sha(d/"fields.npz")==m["fields_sha256"] and m["particle_steps"]==0
@@ -83,6 +88,15 @@ def main(source,out):
         ax.axhline(0,color="k",lw=.7);ax.axvline(history,ls="--",color="grey",label="historical")
         ax.set(xlabel="$R/r_p$ (nominal)",ylabel="$A_6/A_2$",title=mode.replace("_"," "));ax.legend(fontsize=8)
     fig.savefig(out/"esq_optimization.pdf");plt.close(fig)
+    fig,axes=plt.subplots(1,2,figsize=(9,4),layout="constrained")
+    for ax,mode in zip(axes,["literal","fixed"]):
+        rs=[r for r in rows if r["mode"]==mode and abs(r["half_extent_mm"]-3.3476)<1e-4 and r["dz_um"]>55]
+        for dx in sorted({r["dx_um"] for r in rs}):
+            q=sorted([r for r in rs if r["dx_um"]==dx],key=lambda r:r["ratio"])
+            ax.semilogy([r["ratio"] for r in q],[abs(r["A6"]) for r in q],"o-",ms=3,label=f"{dx:g} µm")
+        ax.axvline(1.304,color="grey",ls="--",label="historical")
+        ax.set(xlabel="$R/r_p$ (nominal)",ylabel="$|A_6/A_2|$",title=mode);ax.legend(fontsize=8)
+    fig.savefig(out/"esq_absolute_objective.pdf");plt.close(fig)
     fig,axes=plt.subplots(1,2,figsize=(9,4),layout="constrained")
     for ax,mode in zip(axes,["literal","fixed"]):
         candidates=[(k,v) for k,v in groups.items() if k.startswith(mode)]; k,v=candidates[-1]
