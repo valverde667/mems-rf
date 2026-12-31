@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument("element", choices=["esq", "rf"])
-parser.add_argument("level", choices=["base", "fine", "half_voltage"])
+parser.add_argument("level", choices=["base", "fine", "fine_alt", "half_voltage"])
 parser.add_argument("output", type=Path)
 args = parser.parse_args()
 # Warp parses process CLI arguments when imported.
@@ -39,7 +39,7 @@ def axis_indices():
 
 start = time.monotonic()
 mm = 1e-3
-fine = args.level == "fine"
+fine = args.level in ("fine","fine_alt")
 half = args.level == "half_voltage"
 args.output.mkdir(parents=True, exist_ok=False)
 wp.package("w3d")
@@ -55,8 +55,8 @@ if args.element == "esq":
     V = 100.0 / (2 if half else 1)
     wp.w3d.xmmin = wp.w3d.ymmin = wp.w3d.zmmin = -1.5 * mm
     wp.w3d.xmmax = wp.w3d.ymmax = wp.w3d.zmmax = 1.5 * mm
-    wp.w3d.nx = wp.w3d.ny = 180 if fine else 150
-    wp.w3d.nz = 480 if fine else 400
+    wp.w3d.nx = wp.w3d.ny = 200 if args.level == "fine_alt" else (180 if fine else 150)
+    wp.w3d.nz = 600 if args.level == "fine_alt" else (480 if fine else 400)
     wp.w3d.l4symtry = False
     solver = wp.MRBlock3D()
     wp.registersolver(solver)
@@ -98,7 +98,7 @@ solve_seconds = time.monotonic() - solve_start
 x, y, z, ix, iy = axis_indices()
 dx, dy, dz = float(wp.w3d.dx), float(wp.w3d.dy), float(wp.w3d.dz)
 phi = np.array(wp.getphi(ix=int(ix), iy=int(iy)), copy=True)
-assert phi.shape == z.shape and np.isfinite(phi).all()
+assert phi.shape == z.shape and np.isfinite(phi).all(), (phi.shape, z.shape, int(np.isfinite(phi).sum()), len(phi))
 if args.element == "esq":
     ex = wp.getselfe(comp="x")
     ey = wp.getselfe(comp="y")
