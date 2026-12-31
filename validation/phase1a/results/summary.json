@@ -1,0 +1,392 @@
+{
+  "baseline": "403266998f1ae511f1aea7e241015fe66d40e8fd",
+  "numpy": "2.3.2",
+  "scipy": "1.16.0",
+  "matplotlib": "3.10.3",
+  "cases": {
+    "esq_base": {
+      "peak": 194291870.75218123,
+      "signed_area": 298709.6451635258,
+      "absolute_area": 298709.6451635258,
+      "simpson_area": 298710.4980822279,
+      "effective_length_m": 0.001537427397281738,
+      "peak_per_reference_volt": 1942918.7075218123,
+      "one_cell_vs_centered_rel_l2": 1.28780376358361e-08,
+      "legacy_division_vs_centered_rel_l2": 8.20195572077917e-06,
+      "mirror_z_rel_l2": 0.09855120506228288,
+      "rotated_xy_reflected_z_rel_l2": 3.635647988034598e-05,
+      "ex_odd_parity_rel_l2": 1.640381319927095e-05,
+      "ey_odd_parity_rel_l2": 1.6411713904911806e-05,
+      "on_axis_transverse_field_max_V_m": 0.03557362768802363,
+      "central_gradient_V_m2": 194094046.29967755,
+      "end_gradient_V_m2": [
+        0.0,
+        0.0
+      ],
+      "historical_6_40e6_scale_ratio": 3.294013267370915
+    },
+    "esq_fine_alt": {
+      "peak": 194164141.7680554,
+      "signed_area": 298386.97482486157,
+      "absolute_area": 298386.97482486157,
+      "simpson_area": 298387.3530190985,
+      "effective_length_m": 0.0015367769357810088,
+      "peak_per_reference_volt": 1941641.417680554,
+      "one_cell_vs_centered_rel_l2": 1.2403781514906657e-14,
+      "legacy_division_vs_centered_rel_l2": 1.2582327650247673e-14,
+      "mirror_z_rel_l2": 0.09956350890556688,
+      "rotated_xy_reflected_z_rel_l2": 1.729399095874704e-14,
+      "ex_odd_parity_rel_l2": 2.516325908242436e-14,
+      "ey_odd_parity_rel_l2": 4.280253692288303e-14,
+      "on_axis_transverse_field_max_V_m": 1.0362081563168128e-10,
+      "central_gradient_V_m2": 193962504.37386128,
+      "end_gradient_V_m2": [
+        0.0,
+        0.0
+      ],
+      "historical_6_40e6_scale_ratio": 3.296180201823935
+    },
+    "esq_half_voltage": {
+      "peak": 97145935.37609129,
+      "signed_area": 149354.82258176396,
+      "absolute_area": 149354.82258176396,
+      "simpson_area": 149355.24904111505,
+      "effective_length_m": 0.0015374273972817382,
+      "peak_per_reference_volt": 1942918.7075218258,
+      "one_cell_vs_centered_rel_l2": 1.2878036997177545e-08,
+      "legacy_division_vs_centered_rel_l2": 8.201955723804574e-06,
+      "mirror_z_rel_l2": 0.09855120506228189,
+      "rotated_xy_reflected_z_rel_l2": 3.635647988161709e-05,
+      "ex_odd_parity_rel_l2": 1.6403813205312407e-05,
+      "ey_odd_parity_rel_l2": 1.641171391623032e-05,
+      "on_axis_transverse_field_max_V_m": 0.017786813844011814,
+      "central_gradient_V_m2": 97047023.1498396,
+      "end_gradient_V_m2": [
+        0.0,
+        0.0
+      ],
+      "historical_6_40e6_scale_ratio": 3.294013267370892
+    },
+    "rf_base": {
+      "raw": {
+        "peak": 2290929.530699873,
+        "signed_area": 0.0,
+        "absolute_area": 9688.848275073,
+        "simpson_area": -5.684341886080801e-13,
+        "effective_length_m": 0.004229221434023369,
+        "peak_per_reference_volt": 458.1859061399746
+      },
+      "global_potential_drop_V": 0.0,
+      "global_integral_minus_potential_V": 0.0,
+      "raw_central_lobe": {
+        "peak": 2290929.530699873,
+        "signed_area": 4841.897459629538,
+        "absolute_area": 4841.897459629538,
+        "simpson_area": 4842.417372801784,
+        "effective_length_m": 0.0021135078118925603,
+        "peak_per_reference_volt": 458.1859061399746,
+        "window_m": [
+          -0.006,
+          0.0014000000000000002
+        ],
+        "samples": 149,
+        "reaches_domain_boundary": true,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 4843.4571991462735,
+        "integral_potential_rel_error": 0.00032203020540990036,
+        "legacy_657_integral_per_requested_V": 1.3892756829546173,
+        "integral_normalization_per_m": 473.1470564589684
+      },
+      "differential_lobe": {
+        "peak": 2290929.530699873,
+        "signed_area": 4778.942214427345,
+        "absolute_area": 4778.942214427345,
+        "simpson_area": 4779.6449759824945,
+        "effective_length_m": 0.0020860275928991107,
+        "peak_per_reference_volt": 458.1859061399746,
+        "window_m": [
+          -0.0014999999999999998,
+          0.0015000000000000002
+        ],
+        "samples": 61,
+        "reaches_domain_boundary": false,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 4781.050499092792,
+        "integral_potential_rel_error": 0.00044096682640085497,
+        "legacy_657_integral_per_requested_V": 1.3712120638872798,
+        "integral_normalization_per_m": 479.3800443503358
+      },
+      "raw_central_reflection_rel_l2": 0.007588104521057209,
+      "raw_full_reflection_rel_l2": 0.8634315238652878,
+      "max_axis_transverse_field_V_m": 0.0,
+      "child_query_vs_root_interp_rel_l2": 0.0011806481951034768,
+      "child_integral_minus_potential_V": 0.9740642640654187
+    },
+    "rf_differential": {
+      "raw": {
+        "peak": 2290934.028348478,
+        "signed_area": -1.9895196601282805e-13,
+        "absolute_area": 9563.453471365261,
+        "simpson_area": -3.694822225952521e-13,
+        "effective_length_m": 0.004174477899854455,
+        "peak_per_reference_volt": 458.1868056696956
+      },
+      "global_potential_drop_V": 0.0,
+      "global_integral_minus_potential_V": -1.9895196601282805e-13,
+      "raw_central_lobe": {
+        "peak": 2290934.028348478,
+        "signed_area": 4779.099380932794,
+        "absolute_area": 4779.099380932794,
+        "simpson_area": 4779.8017633527015,
+        "effective_length_m": 0.002086092101210798,
+        "peak_per_reference_volt": 458.1868056696956,
+        "window_m": [
+          -0.0014999999999999998,
+          0.0015000000000000002
+        ],
+        "samples": 61,
+        "reaches_domain_boundary": false,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 4781.206528192517,
+        "integral_potential_rel_error": 0.00044071454502087574,
+        "legacy_657_integral_per_requested_V": 1.3712544672454652,
+        "integral_normalization_per_m": 479.36522046154414
+      },
+      "differential_lobe": {
+        "peak": 2290934.028348478,
+        "signed_area": 4779.099380932793,
+        "absolute_area": 4779.099380932793,
+        "simpson_area": 4779.801763352702,
+        "effective_length_m": 0.0020860921012107974,
+        "peak_per_reference_volt": 458.1868056696956,
+        "window_m": [
+          -0.0014999999999999998,
+          0.0015000000000000002
+        ],
+        "samples": 61,
+        "reaches_domain_boundary": false,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 4781.206528192517,
+        "integral_potential_rel_error": 0.00044071454502106597,
+        "legacy_657_integral_per_requested_V": 1.3712544672454654,
+        "integral_normalization_per_m": 479.36522046154425
+      },
+      "raw_central_reflection_rel_l2": 0.0017635469794879375,
+      "raw_full_reflection_rel_l2": 0.0018219467250978167,
+      "max_axis_transverse_field_V_m": 0.0,
+      "child_query_vs_root_interp_rel_l2": 0.0011781523616532833,
+      "child_integral_minus_potential_V": 0.9335214047050613
+    },
+    "rf_fine": {
+      "raw": {
+        "peak": 2269578.8860693234,
+        "signed_area": -9.094947017729282e-13,
+        "absolute_area": 9689.498035381832,
+        "simpson_area": -4.547473508864641e-13,
+        "effective_length_m": 0.004269293345499457,
+        "peak_per_reference_volt": 453.91577721386466
+      },
+      "global_potential_drop_V": 0.0,
+      "global_integral_minus_potential_V": -9.094947017729282e-13,
+      "raw_central_lobe": {
+        "peak": 2269578.8860693234,
+        "signed_area": 4844.480696074963,
+        "absolute_area": 4844.480696074963,
+        "simpson_area": 4844.70520632627,
+        "effective_length_m": 0.0021345284474623854,
+        "peak_per_reference_volt": 453.91577721386466,
+        "window_m": [
+          -0.006,
+          0.0014333333333333336
+        ],
+        "samples": 224,
+        "reaches_domain_boundary": true,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 4845.155904718171,
+        "integral_potential_rel_error": 0.0001393574647516378,
+        "legacy_657_integral_per_requested_V": 1.40309321306881,
+        "integral_normalization_per_m": 468.48754870840014
+      },
+      "differential_lobe": {
+        "peak": 2269117.6993753673,
+        "signed_area": 4776.167753015228,
+        "absolute_area": 4776.167753015228,
+        "simpson_area": 4776.471568359503,
+        "effective_length_m": 0.0021048567706866816,
+        "peak_per_reference_volt": 453.82353987507344,
+        "window_m": [
+          -0.0015333333333333332,
+          0.0015333333333333336
+        ],
+        "samples": 93,
+        "reaches_domain_boundary": false,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 4777.079199048054,
+        "integral_potential_rel_error": 0.00019079567133975484,
+        "legacy_657_integral_per_requested_V": 1.3835890793319865,
+        "integral_normalization_per_m": 475.0917088167302
+      },
+      "raw_central_reflection_rel_l2": 0.014476796651341765,
+      "raw_full_reflection_rel_l2": 0.8666395105624198,
+      "max_axis_transverse_field_V_m": 0.0,
+      "child_query_vs_root_interp_rel_l2": 0.0006784184016808443,
+      "child_integral_minus_potential_V": 0.4348153058972457
+    },
+    "rf_half_voltage": {
+      "raw": {
+        "peak": 1145464.7653398798,
+        "signed_area": -2.2737367544323206e-13,
+        "absolute_area": 4844.424137488462,
+        "simpson_area": -1.4210854715202004e-13,
+        "effective_length_m": 0.004229221434018562,
+        "peak_per_reference_volt": 458.18590613595194
+      },
+      "global_potential_drop_V": 0.0,
+      "global_integral_minus_potential_V": -2.2737367544323206e-13,
+      "raw_central_lobe": {
+        "peak": 1145464.7653398798,
+        "signed_area": 2420.948729792861,
+        "absolute_area": 2420.948729792861,
+        "simpson_area": 2421.208686379045,
+        "effective_length_m": 0.0021135078118919895,
+        "peak_per_reference_volt": 458.18590613595194,
+        "window_m": [
+          -0.006,
+          0.0014000000000000002
+        ],
+        "samples": 149,
+        "reaches_domain_boundary": true,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 2421.728599551413,
+        "integral_potential_rel_error": 0.00032203020548902695,
+        "legacy_657_integral_per_requested_V": 1.389275682954241,
+        "integral_normalization_per_m": 473.1470564590962
+      },
+      "differential_lobe": {
+        "peak": 1145464.7653398798,
+        "signed_area": 2389.471107179989,
+        "absolute_area": 2389.471107179989,
+        "simpson_area": 2389.8224879576424,
+        "effective_length_m": 0.002086027592888019,
+        "peak_per_reference_volt": 458.18590613595194,
+        "window_m": [
+          -0.0014999999999999998,
+          0.0015000000000000002
+        ],
+        "samples": 61,
+        "reaches_domain_boundary": false,
+        "threshold_fraction": 0.001,
+        "potential_rise_V": 2390.5252495129475,
+        "integral_potential_rel_error": 0.00044096682650537347,
+        "legacy_657_integral_per_requested_V": 1.3712120638799894,
+        "integral_normalization_per_m": 479.3800443528848
+      },
+      "raw_central_reflection_rel_l2": 0.007588104524197699,
+      "raw_full_reflection_rel_l2": 0.8634315238550931,
+      "max_axis_transverse_field_V_m": 0.0,
+      "child_query_vs_root_interp_rel_l2": 0.0011806482150235006,
+      "child_integral_minus_potential_V": 0.48703221084997494
+    }
+  },
+  "comparisons": {
+    "esq": {
+      "voltage_linearity_rel_l2": 1.4447504057326975e-14,
+      "voltage_linearity_max_abs": 6.094574928283691e-06,
+      "fine_case": "esq_fine_alt",
+      "mesh_profile_rel_l2": 0.0010850778404925701,
+      "peak_rel_change": -0.0006574077630285835,
+      "area_rel_change": -0.0010802139933835386,
+      "effective_length_rel_change": -0.00042308436930371673
+    },
+    "rf": {
+      "voltage_linearity_rel_l2": 2.520217921131814e-10,
+      "voltage_linearity_max_abs": 0.000679010758176446,
+      "fine_case": "rf_fine",
+      "mesh_profile_rel_l2": 0.011138022988067214,
+      "raw_central_lobe": {
+        "peak_rel_change": -0.009319642679723517,
+        "signed_area_rel_change": 0.0005335173796972015,
+        "effective_length_m_rel_change": 0.00994585184475949
+      },
+      "differential_lobe": {
+        "peak_rel_change": -0.009520952535734373,
+        "signed_area_rel_change": -0.000580559732181074,
+        "effective_length_m_rel_change": 0.009026332082886057
+      },
+      "direct_differential_field_rel_l2": 0.0009351545355866278,
+      "direct_differential_potential_rel_l2": 0.0005742837280197468,
+      "direct_differential_mirror_rel_l2": 0.0018219467250978167
+    }
+  },
+  "screening_checks": {
+    "rf_direct_differential_agreement_lt_0p2pct": true,
+    "esq_centered_vs_onecell_lt_0p1pct": true,
+    "esq_rotation_symmetry_lt_0p1pct": true,
+    "esq_voltage_linearity_lt_0p2pct": true,
+    "rf_voltage_linearity_lt_0p2pct": true,
+    "rf_raw_lobe_voltage_identity_lt_1pct": true,
+    "rf_diff_lobe_voltage_identity_lt_1pct": true,
+    "rf_diff_window_interior": true,
+    "esq_mesh_peak_area_lt_3pct": true,
+    "rf_mesh_diff_peak_area_lt_3pct": true
+  },
+  "successful_cases": [
+    "esq_base",
+    "esq_fine_alt",
+    "esq_half_voltage",
+    "rf_base",
+    "rf_differential",
+    "rf_fine",
+    "rf_half_voltage"
+  ],
+  "failed_attempts": [
+    "esq_fine"
+  ],
+  "export_conventions": {
+    "ESQ": "base signed one-cell difference, peak normalized",
+    "RF": "base differential component from reflection; peak normalized positive contiguous central lobe; not historical exact",
+    "raw_rf": "base oriented central lobe, peak normalized; retains asymmetric boundary reach"
+  },
+  "original_attempt_log_sha256": {
+    "esq_base.log": "d7b8910a1ad123d4070c283be4d432eee460abd62ca64c40f1226028e66617e9",
+    "esq_fine.log": "f491f6be955769901d2deed2b660f7a7bd2345fe172a556c039a4e35fd885ea4",
+    "esq_fine_alt.log": "39e709d0172e839fcf00290a2bcefbaa7a76bc1cc2327d196a7442f10b1fc026",
+    "esq_half_voltage.log": "bcd5607aec21138e812027948644eb00861f214e8db06661144896b877bc4139",
+    "rf_base.log": "9f092d63e0722e6c031815e660afdaa48361fe19a410a63fd80aa464487bf63c",
+    "rf_differential.log": "edd12ea490b0bab6e39160a4f8b752fd2df41c2e9fce21be7ea59978bf7c32c2",
+    "rf_fine.log": "317004a9925a2b79450b8ea682751cdd2bfbf921f3a9706c1499029da18099bd",
+    "rf_half_voltage.log": "4bef95166140846d81d1926e7868950310c16acb4e37310e633d39a7285eef23"
+  },
+  "files_sha256": {
+    "esq_base.log": "f628687e87bdd2351150a1b2475062012b644622efff468c716241e06e8e9120",
+    "esq_base_manifest.json": "f235920ed0d73175521940147227c0998ec2e8a376fa3d97f560101a410f119a",
+    "esq_base_raw_profiles.npz": "71c5616ea928862c707d40f38b8d8dfc22faf52bfdba17995666f3316391458b",
+    "esq_fine.log": "71dadf3edf43f035202149b7a85691d8ff25d50ebc4e628f1632c2432b3042ec",
+    "esq_fine_alt.log": "142ba30119e1b70aef0d726af8b47be77c536d83ac68be07a916e719d93bf9c7",
+    "esq_fine_alt_manifest.json": "e9d1d3be1761c67f469d958f6557f4dfb5ecaeadccc363629e9962dc41f961d8",
+    "esq_fine_alt_raw_profiles.npz": "6474603e05fb919021ce533a1f26a363ec8a1067c11e14418019c0f3023a15ea",
+    "esq_half_voltage.log": "bd200d9dc04fba5af8b993aadc6e2915392d4b62e24676842163cae3c06c8cf3",
+    "esq_half_voltage_manifest.json": "d4b144e0fa79f30e9c9479d03bc0c938b52f9728647c7fe2a91ed826687e1452",
+    "esq_half_voltage_raw_profiles.npz": "9ec0ebe50e597248134c50a14d13d532652c733b509c61e89095ed5d6cec0b48",
+    "field_profiles.pdf": "e7cf31f3a341590ae232ee997ae2e6dfe7c85fcd9dc28eb4afd470151a58289c",
+    "normalized_iso_Ez.npy": "56f13763bfbb0251f35b05ff8371fcd742d44a4959eefdc7d3d16b2b4d807457",
+    "normalized_iso_z.npy": "9f5150adbaa58dbeacc1da40feaa0e3b3c3df0bac55fbac43461e09128c00221",
+    "normalized_profiles.pdf": "09163f9958f87fa567fc46cafbaa9f4f3454f71bc37e447717b9a65f2f13adf3",
+    "normed_esq_gradient.npy": "1588457d57606669f0e9d9f00700e141d52da56e3423ec280e43b597b911e5a6",
+    "normed_esq_z.npy": "1f6fb7fd44b2cf942d92be3365ba29318222ebbbddb9a0cd2e34737ac980be2d",
+    "rf_base.log": "3278e1808c2769365843c819e23a5bda12246d0bdd1de056dc3f70f79c1e7ca8",
+    "rf_base_manifest.json": "5762794e006544c31e1be0399263a8029805ec55aadefe90bd57080a47f54fdb",
+    "rf_base_raw_profiles.npz": "52598f0d9564c38c825f4672412253b44d7ad269df0efc3019397efe86c85554",
+    "rf_differential.log": "ebd6dc7e0ae9a1c334a6a51ab5d8ca38a486d6685a88152012c136a09260096d",
+    "rf_differential_manifest.json": "181895b6236943aa699269671cb73f87484b1e669746f255a50bedaf4995cca9",
+    "rf_differential_raw_profiles.npz": "d829354db6a08199fe750c87f94bc8dda7f2fa508589a3bab2730d5e88bbf206",
+    "rf_fine.log": "63e47858269d3a433e797a08d4c81beae1ad8fe69c856d00a1d67c1ae0c1e3fe",
+    "rf_fine_manifest.json": "cf4ce67aa663fbf673feba95d8f5c9c8079a330a30dc5c7e61a98b78208acb68",
+    "rf_fine_raw_profiles.npz": "1ad2b766997a930c57c555ae0f2688052d1a97c55a175bf22069866ab5fb2b29",
+    "rf_half_voltage.log": "11c2953dac3d45ed7822ecf164083618b75a060003c1a38a7902cb5ed2234daa",
+    "rf_half_voltage_manifest.json": "22d8b582d89a7e2a9e1693d65513ed6df2377ac130d7414146e26fc1050caa36",
+    "rf_half_voltage_raw_profiles.npz": "57eb0988051064abbc65a7338541807f21752818e157055474b5d6a2834360f5",
+    "rf_raw_lobe_Ez_peak_normalized.npy": "e838e169e51eb17f8501ea0508303bd59ad4da8359797c5ff8ca477e18981af7",
+    "rf_raw_lobe_z.npy": "7adf61c1dbf6686284d45cf4019abf288c279d0adbd9b69fd9557b639311557d"
+  }
+}
