@@ -1,0 +1,144 @@
+{
+  "source_sha256": {
+    "rf_two": "5bcf28c9c492efe31b9f6479846f7ba64306be518d6630c2747817e89a52450e",
+    "rf_two_fine": "65d3b3ca215703a603d4847a51e23f1f492d28447c8c601384c05e3b43f907cc",
+    "rf_two_native": "7d3d9dc92cb67b46e40ce8b41db3ddbde2cae07e093c490512df24dd63134c62",
+    "fine_native": "fd359c910f52f684e51b488b976835b38b67160e2bb453faedb51d35dcedec3f"
+  },
+  "root": {
+    "base": {
+      "e_peak": 2291813.6106034825,
+      "g_peak": 3011115602.2229443,
+      "midpoint_field_fraction": -2.3032946396351693e-05,
+      "antisymmetry_rel_l2": 0.0035826742642360507,
+      "derivative_even_rel_l2": 0.0101450590152145,
+      "interior_max_field_fraction": 0.03842453717421215,
+      "whole_signed_integral_V": 0.0,
+      "e_vs_negative_phi_derivative_rel_l2": 5.537802014523741e-15,
+      "derivative_vs_phi_second_rel_l2": 8.848962259354289e-14,
+      "crop_boundaries_m": [
+        0.0010924664038141942,
+        0.005890351710148003,
+        0.009388809746016406,
+        0.014236673024291192
+      ]
+    },
+    "fine": {
+      "e_peak": 2291123.198684186,
+      "g_peak": 3019494806.3467636,
+      "midpoint_field_fraction": 1.1695847215637832e-06,
+      "antisymmetry_rel_l2": 0.0005805818077384372,
+      "derivative_even_rel_l2": 0.0003941385407357517,
+      "interior_max_field_fraction": 0.03830340852942612,
+      "whole_signed_integral_V": 2.2737367544323206e-13,
+      "e_vs_negative_phi_derivative_rel_l2": 9.858569328886509e-15,
+      "derivative_vs_phi_second_rel_l2": 2.943781831357334e-13,
+      "crop_boundaries_m": [
+        0.0010924664038141942,
+        0.005890351710148003,
+        0.009363820760045917,
+        0.01426166201026168
+      ]
+    }
+  },
+  "root_coarse_fine_e_relative_l2": 0.0021439321920181586,
+  "root_coarse_fine_gradient_relative_l2": 0.007573103462785711,
+  "children": [
+    {
+      "child": 0,
+      "native_extent_m": [
+        0.002191981786515692,
+        0.004790836327446507
+      ],
+      "requested_extent_m": [
+        0.00232001064463133,
+        0.00472001064463133
+      ],
+      "native_vs_negative_phi_derivative_rel_l2": 7.744753656403737e-15,
+      "derivative_vs_phi_second_rel_l2": 4.071959092624904e-13,
+      "native_to_query_e_relative_l2": 2.439934539723589e-16,
+      "native_gradient_vs_query_relative_l2": 3.5462598369002635e-05,
+      "interpolation_then_derivative_vs_query_relative_l2": 8.849142349611014e-15,
+      "coarse_fine_query_gradient_relative_l2": 0.036925529799991974,
+      "root_vs_native_gradient_relative_l2": 0.2031690765364908,
+      "native_gradient_peak": 3228249612.7242393,
+      "query_gradient_peak": 3145097819.483227,
+      "fine_query_gradient_peak": 3070473582.6190796,
+      "actual_native_end_gradient": 293117520.27745056,
+      "actual_native_start_gradient": -248825533.15587425,
+      "fine_native_extent_m": [
+        0.0022669487444271566,
+        0.004765847341476018
+      ],
+      "fine_native_nodes": 301,
+      "fine_native_gradient_peak": 3128946238.4605103,
+      "native_coarse_fine_gradient_relative_l2": 0.05782586696130951,
+      "native_coarse_fine_interior_gradient_relative_l2": 0.028896626881510505,
+      "fine_native_gradient_edges": [
+        -425932469.4368515,
+        435074242.0747528
+      ],
+      "fine_root_gradient_at_native_edges": [
+        -2308759535.1006017,
+        2357248598.9378386
+      ],
+      "base_native_gradient_edges": [
+        -248825533.15587425,
+        293117520.27745056
+      ],
+      "base_root_gradient_at_native_edges": [
+        -1901376664.0483599,
+        2215682377.9414635
+      ],
+      "fine_native_vs_negative_phi_derivative_rel_l2": 1.3485722193225704e-14
+    },
+    {
+      "child": 1,
+      "native_extent_m": [
+        0.01038836918483595,
+        0.012987223725766762
+      ],
+      "requested_extent_m": [
+        0.010533368815437767,
+        0.012933368815437767
+      ],
+      "native_vs_negative_phi_derivative_rel_l2": 1.1387761999625528e-14,
+      "derivative_vs_phi_second_rel_l2": 5.647924356096787e-13,
+      "native_to_query_e_relative_l2": 4.623868639031362e-16,
+      "native_gradient_vs_query_relative_l2": 3.5609059423166777e-05,
+      "interpolation_then_derivative_vs_query_relative_l2": 1.379607715875175e-14,
+      "coarse_fine_query_gradient_relative_l2": 0.0354729874688519,
+      "root_vs_native_gradient_relative_l2": 0.20231379730133905,
+      "native_gradient_peak": 3259737148.9522095,
+      "query_gradient_peak": 3180096070.9627533,
+      "fine_query_gradient_peak": 3057673937.1671295,
+      "actual_native_end_gradient": -303841387.8426285,
+      "actual_native_start_gradient": 235420300.8491974,
+      "fine_native_extent_m": [
+        0.010463336142747415,
+        0.012962234739796272
+      ],
+      "fine_native_nodes": 301,
+      "fine_native_gradient_peak": 3127700016.0018005,
+      "native_coarse_fine_gradient_relative_l2": 0.05665093668818821,
+      "native_coarse_fine_interior_gradient_relative_l2": 0.028480694859022083,
+      "fine_native_gradient_edges": [
+        409856611.67723083,
+        -450925877.4268036
+      ],
+      "fine_root_gradient_at_native_edges": [
+        2222999075.7594757,
+        -2441470769.63619
+      ],
+      "base_native_gradient_edges": [
+        235420300.8491974,
+        -303841387.8426285
+      ],
+      "base_root_gradient_at_native_edges": [
+        1804711200.2739859,
+        -2291801253.326399
+      ],
+      "fine_native_vs_negative_phi_derivative_rel_l2": 3.5978724068405516e-14
+    }
+  ]
+}
