@@ -9,6 +9,7 @@ p.add_argument("--dx-um",type=float,default=15)
 p.add_argument("--dz-um",type=float,default=65)
 p.add_argument("--half-z-mm",type=float,default=3.3476)
 p.add_argument("--half-xy-mm",type=float,default=3.)
+p.add_argument("--quadrature-check",action="store_true")
 a=p.parse_args()
 sys.argv=[sys.argv[0]]
 from multipoles import ring, ratios, analytic_checks
@@ -120,12 +121,19 @@ for rmm in [.385,.44,.495,.53]:
             k=f"r{rmm:.3f}_n{n}_order{order}"
             checks.append(dict(key=k,r_m=rmm*mm,n=n,interpolation_order=order,An=b.real.tolist(),Bn=(-b.imag).tolist(),A_over_A2=A.tolist(),B_over_A2=B.tolist()))
             if n==1024:rings[k]=np.stack([theta,fx,fy])
+quadrature=[]
+if a.quadrature_check:
+    ext=np.trapezoid(ex,x=z,axis=2)/leff;eyt=np.trapezoid(ey,x=z,axis=2)/leff
+    for rmm in [.385,.44,.495,.53]:
+        bt,*_=ring(x,y,ext,eyt,rmm*mm,rp,1024,1)
+        At,Bt=ratios(bt);quadrature.append(dict(r_m=rmm*mm,A6_trapezoid=float(At[5]),A10_trapezoid=float(At[9])))
+    rings.update(integrated_Ex_trapezoid_V_m=ext,integrated_Ey_trapezoid_V_m=eyt)
 raw=a.output/"fields.npz"
 np.savez_compressed(raw,x_m=x,y_m=y,z_m=z,integrated_Ex_V_m=exi,integrated_Ey_V_m=eyi,gradient_centered_V_m2=g,gradient_legacy_V_m2=gl,**rings)
 manifest=dict(mode=a.mode,ratio=a.ratio,phase1b_baseline="0291f0b6f6a858061c618ea4082b5842a2433cb1",driver_sha256=sha(__file__),multipoles_sha256=sha(Path(__file__).with_name("multipoles.py")),legacy_geometry_sha256=sha(src),geometry=geom,
  mesh=dict(nx=len(x)-1,ny=len(y)-1,nz=len(z)-1,dx_m=float(dx),dy_m=float(dy),dz_m=float(z[1]-z[0]),x_extent_m=[float(x[0]),float(x[-1])],z_extent_m=[float(z[0]),float(z[-1])],boundary_xy="Dirichlet" if inf else "periodic",boundary_z="periodic" if inf else "Dirichlet",mgtol=1e-8),
  environment=dict(python=sys.version,platform=platform.platform(),warp=md.version("warp"),numpy=np.__version__,scipy=md.version("scipy"),warp_binary_sha256=sha(Path(wp.__file__).parent/"warpC.cpython-311-darwin.so")),
  solver_error=float(solver.mgerror),peak_grid_field_V_m=peak,peak_grid_field_xyz_m=[float(v[i]) for v,i in zip((x,y,z),midx)],peak_gradient_V_m2=float(g[np.argmax(abs(g))]),center_gradient_V_m2=float(g[len(g)//2]),effective_length_m=float(leff),pole_bias_V=V,
- axial_gradient_relative_variation=float(np.ptp(g)/np.max(abs(g))),solver_s=solve_s,wall_s=time.monotonic()-start,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,particle_steps=int(wp.top.it),fields_sha256=sha(raw),spectra=checks)
+ axial_gradient_relative_variation=float(np.ptp(g)/np.max(abs(g))),solver_s=solve_s,wall_s=time.monotonic()-start,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,particle_steps=int(wp.top.it),fields_sha256=sha(raw),spectra=checks,quadrature_check=quadrature)
 (a.output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 print("RESULT",a.mode,a.ratio,float(leff),next(c["A_over_A2"][5] for c in checks if c["key"]=="r0.530_n1024_order1"),solve_s,flush=True)

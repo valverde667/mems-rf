@@ -42,9 +42,9 @@ def main(source,out):
         # Preserve the whole relevant aperture and margins, not huge remote 2D vacuum arrays.
         # Original full-field bytes remain immutable in local outputs with source SHA.
         i=np.flatnonzero(abs(x)<=.66e-3);j=np.flatnonzero(abs(y)<=.66e-3)
-        raw={k:arr[k] for k in arr.files if k not in ["x_m","y_m","Ex_V_m","Ey_V_m","integrated_Ex_V_m","integrated_Ey_V_m"]}
+        raw={k:arr[k] for k in arr.files if k not in ["x_m","y_m","Ex_V_m","Ey_V_m","integrated_Ex_V_m","integrated_Ey_V_m","integrated_Ex_trapezoid_V_m","integrated_Ey_trapezoid_V_m"]}
         raw.update(x_m=x[i],y_m=y[j])
-        for k in ("Ex_V_m","Ey_V_m","integrated_Ex_V_m","integrated_Ey_V_m"):
+        for k in ("Ex_V_m","Ey_V_m","integrated_Ex_V_m","integrated_Ey_V_m","integrated_Ex_trapezoid_V_m","integrated_Ey_trapezoid_V_m"):
             if k in arr:raw[k]=arr[k][np.ix_(i,j)]
         dest=out/d.name;dest.mkdir(exist_ok=True);np.savez_compressed(dest/"aperture_fields.npz",**raw)
         if (d/"geometry.npz").exists():
@@ -76,7 +76,17 @@ def main(source,out):
         m=manifest[v["best_sample"]]
         sensitivity[k]=dict(radii=[dict(r_m=r,A6=selected(m,r=r)["A_over_A2"][5],cubic_A6=selected(m,r=r,k=3)["A_over_A2"][5]) for r in [.385e-3,.44e-3,.495e-3,.53e-3]],
                              angular=[dict(n=n,A6=selected(m,n=n)["A_over_A2"][5]) for n in [256,1024,2048]])
-    summ=dict(baseline="0291f0b6f6a858061c618ea4082b5842a2433cb1",fields=records,failed_attempts=failures,rows=rows,roots=groups,sensitivity=sensitivity,
+    radius_roots={}
+    for mode in ("literal","fixed"):
+        for joint in (False,True):
+            subset=[r for r in rows if r["mode"]==mode and r["dx_um"]<9 and (r["dz_um"]<40)==joint and abs(r["half_extent_mm"]-3.3476)<1e-4]
+            if not subset:continue
+            radius_roots[f"{mode}_{'joint' if joint else 'transverse'}"]={}
+            for r in [.385e-3,.44e-3,.495e-3,.53e-3]:
+                for interp in (1,3):
+                    temp=[{**q,"value":selected(manifest[q["id"]],r=r,k=interp)["A_over_A2"][5]} for q in subset]
+                    radius_roots[f"{mode}_{'joint' if joint else 'transverse'}"][f"{r*1e3:.3f}_order{interp}"]=root(temp,"value")
+    summ=dict(radius_roots=radius_roots,baseline="0291f0b6f6a858061c618ea4082b5842a2433cb1",fields=records,failed_attempts=failures,rows=rows,roots=groups,sensitivity=sensitivity,
               resources=dict(successful=len(rows),sum_solver_s=sum(r["solver_s"] for r in rows),sum_driver_wall_s=sum(r["wall_s"] for r in rows),max_rss_bytes=max(r["peak_rss_bytes"] for r in rows)),analysis_sha256=sha(__file__))
     (out/"esq_summary.json").write_text(json.dumps(summ,indent=2)+"\n")
     fig,axes=plt.subplots(1,3,figsize=(12,4),layout="constrained")
