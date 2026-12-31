@@ -35,7 +35,7 @@ wp.w3d.bound0=wp.periodic if inf else wp.dirichlet
 wp.w3d.boundnz=wp.w3d.bound0
 wp.w3d.boundxy=wp.dirichlet if inf else wp.periodic
 wp.w3d.l4symtry=False;wp.f3d.mgtol=1e-8
-if inf: wp.f3d.mgmaxiters=1500
+wp.f3d.mgmaxiters=1500 if inf else 400
 solver=wp.MRBlock3D();wp.registersolver(solver)
 center=1.27*mm if a.mode=="literal" else rp+R
 clear=center-R
