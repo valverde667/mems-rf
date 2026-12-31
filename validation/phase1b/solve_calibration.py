@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser()
 p.add_argument("case",choices=["esq_single","esq_four","rf_two","rf_two_fine"])
 p.add_argument("output",type=Path)
+p.add_argument("--native",action="store_true",help="Archive actual child mesh nodes as well as interpolated query traces")
 a=p.parse_args()
 sys.argv=[sys.argv[0]]
 import numpy as np
@@ -108,8 +109,9 @@ else:
     wp.w3d.nz=round((wp.w3d.zmmax-wp.w3d.zmmin)/(50*um))*(2 if fine else 1)
     wp.w3d.l4symtry=True;wp.f3d.mgtol=1e-6
     solver=wp.MRBlock3D();wp.registersolver(solver)
+    children=[]
     for z in centers:
-        solver.addchild(mins=[wp.w3d.xmmin,wp.w3d.ymmin,float(z-1.2*mm)],maxs=[.01*mm,.01*mm,float(z+1.2*mm)],refinement=[1,1,3])
+        children.append(solver.addchild(mins=[wp.w3d.xmmin,wp.w3d.ymmin,float(z-1.2*mm)],maxs=[.01*mm,.01*mm,float(z+1.2*mm)],refinement=[1,1,3]))
     wafer_centers=[]
     for i,z in enumerate(centers):
         for offset,bias in [(-1.35*mm,0. if i==0 else V),(1.35*mm,V if i==0 else 0.)]:
@@ -139,7 +141,7 @@ if a.case.startswith("esq"):
                ygradient_centered_V_m2=(ey[2]-ey[0])/(2*dy))
 else:
     for comp in "xyz":raw[f"e{comp}_axis_V_m"]=np.array(wp.getselfe(comp=comp,ix=ix,iy=iy),copy=True)
-    # Separate native local-resolution query tracks (exact child mesh coordinates).
+    # Separate child-resolved query tracks at approximately the native dz/3 spacing.
     # These points are chosen within the requested child region at dz/3; store
     # query positions and results, never assert global uniform refinement.
     for i,c in enumerate(centers):
@@ -148,6 +150,18 @@ else:
         solver.fetchfieldfrompositions(zero.copy(),zero.copy(),zz.copy(),*fields)
         solver.fetchpotentialfrompositions(zero.copy(),zero.copy(),zz.copy(),pot)
         raw.update({f"child{i}_query_z_m":zz,f"child{i}_query_ez_V_m":fields[2],f"child{i}_query_phi_V":pot})
+    if a.native:
+        geom["native_children"]=[]
+        for i,child in enumerate(children):
+            xx,yy,zz=[np.asarray(t, dtype=float).copy() for t in (child.xmeshlocal, child.ymeshlocal, child.zmeshlocal)]
+            jx,jy=int(np.argmin(abs(xx))),int(np.argmin(abs(yy)))
+            assert abs(xx[jx])<1e-12 and abs(yy[jy])<1e-12
+            en=np.array(wp.getselfe(comp="z",ix=jx,iy=jy,solver=child),copy=True)
+            pn=np.array(wp.getphi(ix=jx,iy=jy,solver=child),copy=True)
+            assert en.shape==pn.shape==zz.shape,(en.shape,pn.shape,zz.shape)
+            raw.update({f"child{i}_native_z_m":zz,f"child{i}_native_ez_V_m":en,f"child{i}_native_phi_V":pn})
+            geom["native_children"].append(dict(dz_m=float(child.dz),z_extent_m=[float(zz[0]),float(zz[-1])],count=len(zz),
+                requested_z_extent_m=[float(centers[i]-1.2*mm),float(centers[i]+1.2*mm)],axis_indices=[jx,jy]))
 for k,v in raw.items():assert np.isfinite(v).all(),k
 assert len(z)==len(phi) and np.all(np.diff(z)>0) and int(wp.top.it)==0
 np.savez(a.output/"raw_profiles.npz",**raw)
